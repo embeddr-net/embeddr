@@ -53,10 +53,10 @@ const ensureDefaultLevel = () => {
 };
 
 type Logger = {
-  error: (...args: any[]) => void;
-  warn: (...args: any[]) => void;
-  info: (...args: any[]) => void;
-  debug: (...args: any[]) => void;
+  error: (...args: Array<any>) => void;
+  warn: (...args: Array<any>) => void;
+  info: (...args: Array<any>) => void;
+  debug: (...args: Array<any>) => void;
 };
 
 export const setLogLevel = (level: LogLevel) => {
@@ -74,8 +74,8 @@ export const createLogger = (namespace: string): Logger => {
     globalConfig.enabled && levelOrder[level] <= levelOrder[globalConfig.level];
 
   const wrap =
-    (level: LogLevel, fn?: (...args: any[]) => void) =>
-    (...args: any[]) => {
+    (level: LogLevel, fn?: (...args: Array<any>) => void) =>
+    (...args: Array<any>) => {
       if (!shouldLog(level)) return;
       if (fn) {
         fn(prefix, ...args);

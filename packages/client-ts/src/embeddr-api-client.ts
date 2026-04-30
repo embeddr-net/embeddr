@@ -1,3 +1,4 @@
+import { parseApiError } from "./fetch";
 import type {
   Artifact,
   ArtifactAnnotation,
@@ -20,7 +21,6 @@ import type {
   RelationUpdateRequest,
   ScannerTypeInfo,
 } from "./embeddr-api-types";
-import { parseApiError } from "./fetch";
 
 export type EmbeddrApiClientOptions = {
   baseUrl: string;
@@ -35,10 +35,7 @@ export class EmbeddrApiClient {
   private lotusPath: string;
   private lotusQuery: URLSearchParams;
   private headers?: EmbeddrApiClientOptions["headers"];
-  private fetch: (
-    input: RequestInfo | URL,
-    init?: RequestInit,
-  ) => Promise<Response>;
+  private fetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 
   constructor({ baseUrl, lotusBase, headers, fetch }: EmbeddrApiClientOptions) {
     const normalizedBase = baseUrl.replace(/\/+$/, "");
@@ -47,9 +44,7 @@ export class EmbeddrApiClient {
     this.baseQuery = new URLSearchParams(baseQuery || "");
     this.fetch = fetch || globalThis.fetch.bind(globalThis);
 
-    const normalizedLotus = (
-      lotusBase || `${this.basePath}/api/lotus`
-    ).replace(/\/+$/, "");
+    const normalizedLotus = (lotusBase || `${this.basePath}/api/lotus`).replace(/\/+$/, "");
     const [lotusPath, lotusQuery] = normalizedLotus.split("?");
     this.lotusPath = lotusPath;
     this.lotusQuery = new URLSearchParams(baseQuery || "");
@@ -66,11 +61,7 @@ export class EmbeddrApiClient {
     return typeof this.headers === "function" ? this.headers() : this.headers;
   }
 
-  private buildUrl(
-    path: string,
-    basePath: string,
-    baseQuery: URLSearchParams,
-  ): string {
+  private buildUrl(path: string, basePath: string, baseQuery: URLSearchParams): string {
     const [pathOnly, pathQuery] = path.split("?");
     const params = new URLSearchParams(baseQuery);
     if (pathQuery) {
@@ -104,7 +95,7 @@ export class EmbeddrApiClient {
       ids?: Array<string | number>;
       type_name?: string;
       media_type?: string;
-      tags?: string[];
+      tags?: Array<string>;
       collection_id?: string;
       library_id?: string;
       parent_id?: string;
@@ -123,15 +114,11 @@ export class EmbeddrApiClient {
       if (params.collection_id) q.append("collection_id", params.collection_id);
       if (params.library_id) q.append("library_id", params.library_id);
       if (params.parent_id) q.append("parent_id", params.parent_id);
-      if (params.recursive !== undefined)
-        q.append("recursive", String(params.recursive));
+      if (params.recursive !== undefined) q.append("recursive", String(params.recursive));
       if (params.sort) q.append("sort", params.sort);
-      if (params.is_archived !== undefined)
-        q.append("is_archived", String(params.is_archived));
+      if (params.is_archived !== undefined) q.append("is_archived", String(params.is_archived));
       if (params.tags) params.tags.forEach((tag) => q.append("tags", tag));
-      return this.request<PaginatedResponse<Artifact>>(
-        `/artifacts/?${q.toString()}`,
-      );
+      return this.request<PaginatedResponse<Artifact>>(`/artifacts/?${q.toString()}`);
     },
 
     search: (query: string, limit = 20, offset = 0, type_name?: string) => {
@@ -140,9 +127,7 @@ export class EmbeddrApiClient {
       q.append("limit", String(limit));
       q.append("offset", String(offset));
       if (type_name) q.append("type_name", type_name);
-      return this.request<PaginatedResponse<Artifact>>(
-        `/artifacts/search?${q.toString()}`,
-      );
+      return this.request<PaginatedResponse<Artifact>>(`/artifacts/search?${q.toString()}`);
     },
 
     get: (id: string | number) => {
@@ -150,15 +135,15 @@ export class EmbeddrApiClient {
     },
 
     getEmbeddings: (id: string | number) => {
-      return this.request<ArtifactEmbedding[]>(`/artifacts/${id}/embeddings`);
+      return this.request<Array<ArtifactEmbedding>>(`/artifacts/${id}/embeddings`);
     },
 
     getAnnotations: (id: string | number) => {
-      return this.request<ArtifactAnnotation[]>(`/artifacts/${id}/annotations`);
+      return this.request<Array<ArtifactAnnotation>>(`/artifacts/${id}/annotations`);
     },
 
     getFeatures: (id: string | number) => {
-      return this.request<ArtifactFeatureRef[]>(`/artifacts/${id}/features`);
+      return this.request<Array<ArtifactFeatureRef>>(`/artifacts/${id}/features`);
     },
 
     getLineage: (id: string | number) => {
@@ -166,22 +151,19 @@ export class EmbeddrApiClient {
     },
 
     getRelations: (id: string | number) => {
-      return this.request<ArtifactRelation[]>(`/artifacts/${id}/relations`);
+      return this.request<Array<ArtifactRelation>>(`/artifacts/${id}/relations`);
     },
 
     addRelation: (sourceId: string | number, input: RelationCreateRequest) => {
-      return this.request<{ status: string; id: string }>(
-        `/artifacts/${sourceId}/relations`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            target_id: input.target_id,
-            relation_type: input.relation_type || "contains",
-            metadata_json: input.metadata_json || {},
-          }),
-        },
-      );
+      return this.request<{ status: string; id: string }>(`/artifacts/${sourceId}/relations`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          target_id: input.target_id,
+          relation_type: input.relation_type || "contains",
+          metadata_json: input.metadata_json || {},
+        }),
+      });
     },
 
     getSubgraph: (
@@ -193,8 +175,7 @@ export class EmbeddrApiClient {
       },
     ) => {
       const q = new URLSearchParams();
-      if (params.maxDepth !== undefined)
-        q.append("max_depth", String(params.maxDepth));
+      if (params.maxDepth !== undefined) q.append("max_depth", String(params.maxDepth));
       if (params.includeLineage !== undefined)
         q.append("include_lineage", String(params.includeLineage));
       if (params.includeRelations !== undefined)
@@ -203,17 +184,10 @@ export class EmbeddrApiClient {
     },
 
     getContentUrl: (id: string | number) => {
-      return this.buildUrl(
-        `/artifacts/${id}/content`,
-        this.basePath,
-        this.baseQuery,
-      );
+      return this.buildUrl(`/artifacts/${id}/content`, this.basePath, this.baseQuery);
     },
 
-    getPreviewUrl: (
-      id: string | number,
-      type: "thumbnail" | "preview" = "thumbnail",
-    ) => {
+    getPreviewUrl: (id: string | number, type: "thumbnail" | "preview" = "thumbnail") => {
       return this.buildUrl(
         `/artifacts/${id}/content?preview_type=${type}`,
         this.basePath,
@@ -226,7 +200,7 @@ export class EmbeddrApiClient {
       base_type_name?: string;
       metadata_json?: Record<string, any>;
       uri?: string | null;
-      override_capabilities?: string[];
+      override_capabilities?: Array<string>;
     }) => {
       return this.request<Artifact>(`/artifacts`, {
         method: "POST",
@@ -245,7 +219,7 @@ export class EmbeddrApiClient {
       id: string | number,
       input: {
         metadata_json?: Record<string, any>;
-        override_capabilities?: string[];
+        override_capabilities?: Array<string>;
         uri?: string | null;
         type_name?: string;
         base_type_name?: string;
@@ -282,11 +256,8 @@ export class EmbeddrApiClient {
       if (params.limit !== undefined) q.append("limit", String(params.limit));
       if (params.model) q.append("model", params.model);
       if (params.space) q.append("space", params.space);
-      if (params.use_reranker !== undefined)
-        q.append("use_reranker", String(params.use_reranker));
-      return this.request<PaginatedResponse<Artifact>>(
-        `/artifacts/semantic?${q.toString()}`,
-      );
+      if (params.use_reranker !== undefined) q.append("use_reranker", String(params.use_reranker));
+      return this.request<PaginatedResponse<Artifact>>(`/artifacts/semantic?${q.toString()}`);
     },
 
     /** Find similar artifacts by embedding similarity. */
@@ -298,15 +269,13 @@ export class EmbeddrApiClient {
       if (params?.limit !== undefined) q.append("limit", String(params.limit));
       if (params?.model) q.append("model", params.model);
       if (params?.space) q.append("space", params.space);
-      return this.request<PaginatedResponse<Artifact>>(
-        `/artifacts/${id}/similar?${q.toString()}`,
-      );
+      return this.request<PaginatedResponse<Artifact>>(`/artifacts/${id}/similar?${q.toString()}`);
     },
 
     /** Bulk operations (delete/update multiple artifacts). */
     bulkOperations: (input: {
       operation: "delete" | "update";
-      artifact_ids: string[];
+      artifact_ids: Array<string>;
       update?: Record<string, any>;
     }) => {
       return this.request<OkResponse>(`/artifacts/bulk_operations`, {
@@ -336,11 +305,7 @@ export class EmbeddrApiClient {
 
     query: async (q: string, limit = 20) => {
       const params = new URLSearchParams({ q, limit: String(limit) });
-      const url = this.buildUrl(
-        `/query?${params.toString()}`,
-        this.lotusPath,
-        this.lotusQuery,
-      );
+      const url = this.buildUrl(`/query?${params.toString()}`, this.lotusPath, this.lotusQuery);
       const res = await fetch(url, { headers: this.resolveHeaders() });
       if (!res.ok) {
         const txt = await res.text().catch(() => "");
@@ -354,16 +319,10 @@ export class EmbeddrApiClient {
       if (input?.kind) params.append("kind", input.kind);
       if (input?.plugin) params.append("plugin", input.plugin);
       if (input?.slot) params.append("slot", input.slot);
-      if (input?.limit !== undefined)
-        params.append("limit", String(input.limit));
-      if (input?.offset !== undefined)
-        params.append("offset", String(input.offset));
+      if (input?.limit !== undefined) params.append("limit", String(input.limit));
+      if (input?.offset !== undefined) params.append("offset", String(input.offset));
       const qs = params.toString();
-      const url = this.buildUrl(
-        `/list${qs ? `?${qs}` : ""}`,
-        this.lotusPath,
-        this.lotusQuery,
-      );
+      const url = this.buildUrl(`/list${qs ? `?${qs}` : ""}`, this.lotusPath, this.lotusQuery);
       const res = await fetch(url, { headers: this.resolveHeaders() });
       if (!res.ok) {
         const txt = await res.text().catch(() => "");
@@ -392,12 +351,12 @@ export class EmbeddrApiClient {
   public collections = {
     list: (category?: "library" | "source") => {
       const q = category ? `?category=${category}` : "";
-      return this.request<CollectionResponse[]>(`/collections${q}`);
+      return this.request<Array<CollectionResponse>>(`/collections${q}`);
     },
 
     listScanners: () => {
       // Return ScannerTypeInfo[]
-      return this.request<ScannerTypeInfo[]>("/collections/scanners");
+      return this.request<Array<ScannerTypeInfo>>("/collections/scanners");
     },
 
     create: (name: string, description?: string) => {
@@ -433,10 +392,7 @@ export class EmbeddrApiClient {
       });
     },
 
-    update: (
-      id: string,
-      input: { label?: string; scanner_config?: Record<string, any> },
-    ) => {
+    update: (id: string, input: { label?: string; scanner_config?: Record<string, any> }) => {
       return this.request<CollectionResponse>(`/collections/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -489,15 +445,11 @@ export class EmbeddrApiClient {
       if (params?.source_id) q.append("source_id", params.source_id);
       if (params?.target_id) q.append("target_id", params.target_id);
       if (params?.relation_type) q.append("relation_type", params.relation_type);
-      if (params?.source_namespace)
-        q.append("source_namespace", params.source_namespace);
+      if (params?.source_namespace) q.append("source_namespace", params.source_namespace);
       if (params?.limit !== undefined) q.append("limit", String(params.limit));
-      if (params?.offset !== undefined)
-        q.append("offset", String(params.offset));
+      if (params?.offset !== undefined) q.append("offset", String(params.offset));
       const qs = q.toString();
-      return this.request<ArtifactRelation[]>(
-        `/graph/relations${qs ? `?${qs}` : ""}`,
-      );
+      return this.request<Array<ArtifactRelation>>(`/graph/relations${qs ? `?${qs}` : ""}`);
     },
 
     /** Create a relation edge. */
@@ -533,18 +485,12 @@ export class EmbeddrApiClient {
     },
 
     /** List all registered relation types. */
-    listRelationTypes: (params?: {
-      registered_by?: string;
-      family?: string;
-    }) => {
+    listRelationTypes: (params?: { registered_by?: string; family?: string }) => {
       const q = new URLSearchParams();
-      if (params?.registered_by)
-        q.append("registered_by", params.registered_by);
+      if (params?.registered_by) q.append("registered_by", params.registered_by);
       if (params?.family) q.append("family", params.family);
       const qs = q.toString();
-      return this.request<RelationTypeInfo[]>(
-        `/graph/relation-types${qs ? `?${qs}` : ""}`,
-      );
+      return this.request<Array<RelationTypeInfo>>(`/graph/relation-types${qs ? `?${qs}` : ""}`);
     },
   };
 
@@ -576,17 +522,12 @@ export class EmbeddrApiClient {
       if (params?.status) q.append("status", params.status);
       if (params?.type) q.append("type", params.type);
       if (params?.q) q.append("q", params.q);
-      if (params?.created_after)
-        q.append("created_after", params.created_after);
-      if (params?.created_before)
-        q.append("created_before", params.created_before);
+      if (params?.created_after) q.append("created_after", params.created_after);
+      if (params?.created_before) q.append("created_before", params.created_before);
       if (params?.limit !== undefined) q.append("limit", String(params.limit));
-      if (params?.offset !== undefined)
-        q.append("offset", String(params.offset));
+      if (params?.offset !== undefined) q.append("offset", String(params.offset));
       const qs = q.toString();
-      return this.request<ArtifactExecution[]>(
-        `/executions${qs ? `?${qs}` : ""}`,
-      );
+      return this.request<Array<ArtifactExecution>>(`/executions${qs ? `?${qs}` : ""}`);
     },
 
     /** Get a single execution by ID. */
@@ -597,51 +538,39 @@ export class EmbeddrApiClient {
     /** Get execution events (log entries). */
     events: (executionId: string, limit?: number) => {
       const q = limit !== undefined ? `?limit=${limit}` : "";
-      return this.request<ArtifactExecutionEvent[]>(
-        `/executions/${executionId}/events${q}`,
-      );
+      return this.request<Array<ArtifactExecutionEvent>>(`/executions/${executionId}/events${q}`);
     },
 
     /** Get artifacts linked to an execution. */
     artifacts: (executionId: string) => {
-      return this.request<ExecutionArtifactLink[]>(
-        `/executions/${executionId}/artifacts`,
-      );
+      return this.request<Array<ExecutionArtifactLink>>(`/executions/${executionId}/artifacts`);
     },
 
     /** Get child executions. */
     children: (executionId: string) => {
-      return this.request<ArtifactExecution[]>(
-        `/executions/${executionId}/children`,
-      );
+      return this.request<Array<ArtifactExecution>>(`/executions/${executionId}/children`);
     },
 
     /** Block until execution completes (with optional timeout). */
     wait: (executionId: string, timeoutMs?: number) => {
       const q = timeoutMs !== undefined ? `?timeout=${timeoutMs}` : "";
-      return this.request<ArtifactExecution>(
-        `/executions/${executionId}/wait${q}`,
-      );
+      return this.request<ArtifactExecution>(`/executions/${executionId}/wait${q}`);
     },
 
     /** Cancel a running execution. */
     cancel: (executionId: string) => {
-      return this.request<ArtifactExecution>(
-        `/executions/${executionId}/cancel`,
-        { method: "POST" },
-      );
+      return this.request<ArtifactExecution>(`/executions/${executionId}/cancel`, {
+        method: "POST",
+      });
     },
 
     /** Resume a waiting execution. */
     resume: (executionId: string, message?: string) => {
-      return this.request<ArtifactExecution>(
-        `/executions/${executionId}/resume`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: message ?? "resumed" }),
-        },
-      );
+      return this.request<ArtifactExecution>(`/executions/${executionId}/resume`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: message ?? "resumed" }),
+      });
     },
 
     /** Inject a steering nudge into a running execution. */
@@ -649,14 +578,11 @@ export class EmbeddrApiClient {
       executionId: string,
       input: { message: string; mode?: "steer" | "goal_replace"; goal?: string },
     ) => {
-      return this.request<OkResponse>(
-        `/executions/${executionId}/nudge`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(input),
-        },
-      );
+      return this.request<OkResponse>(`/executions/${executionId}/nudge`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      });
     },
   };
 
@@ -665,7 +591,7 @@ export class EmbeddrApiClient {
   public plugins = {
     /** List loaded plugins. */
     list: () => {
-      return this.request<any[]>(`/plugins`);
+      return this.request<Array<any>>(`/plugins`);
     },
 
     /** Get plugin logo URLs. */
@@ -675,7 +601,7 @@ export class EmbeddrApiClient {
 
     /** Get plugin dock definitions. */
     docks: () => {
-      return this.request<{ items: any[] }>(`/plugins/docks`);
+      return this.request<{ items: Array<any> }>(`/plugins/docks`);
     },
 
     /** Get plugin config. */
@@ -696,23 +622,15 @@ export class EmbeddrApiClient {
 
     /** Execute a plugin action directly. */
     execute: (pluginId: string, actionName: string, inputs?: Record<string, any>) => {
-      return this.request<any>(
-        `/plugins/${pluginId}/execute/${actionName}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(inputs ?? {}),
-        },
-      );
+      return this.request<any>(`/plugins/${pluginId}/execute/${actionName}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(inputs ?? {}),
+      });
     },
 
     /** Generic plugin endpoint call. */
-    call: <T = any>(params: {
-      pluginId: string;
-      path: string;
-      method?: string;
-      body?: any;
-    }) => {
+    call: <T = any>(params: { pluginId: string; path: string; method?: string; body?: any }) => {
       const init: RequestInit = { method: params.method ?? "GET" };
       if (params.body) {
         init.headers = { "Content-Type": "application/json" };
@@ -727,7 +645,7 @@ export class EmbeddrApiClient {
   public resources = {
     /** List available resource adapters. */
     listAdapters: () => {
-      return this.request<any[]>(`/resources/adapters`);
+      return this.request<Array<any>>(`/resources/adapters`);
     },
 
     /** Resolve a resource URI to a consumable URL. */
@@ -769,7 +687,7 @@ export class EmbeddrApiClient {
   public maintenance = {
     /** List available maintenance scripts. */
     listScripts: () => {
-      return this.request<any[]>(`/maintenance/scripts`);
+      return this.request<Array<any>>(`/maintenance/scripts`);
     },
 
     /** Run a maintenance script. */
@@ -798,7 +716,7 @@ export class EmbeddrApiClient {
     },
 
     /** Prune orphaned artifacts. */
-    prune: (ids?: string[]) => {
+    prune: (ids?: Array<string>) => {
       return this.request<any>(`/maintenance/prune`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -811,22 +729,16 @@ export class EmbeddrApiClient {
 
   public projections = {
     /** Get UMAP 3D projection of artifact embeddings. */
-    getUmap: (params?: {
-      model?: string;
-      space?: string;
-      limit?: number;
-      type_name?: string;
-    }) => {
+    getUmap: (params?: { model?: string; space?: string; limit?: number; type_name?: string }) => {
       const q = new URLSearchParams();
       if (params?.model) q.append("model", params.model);
       if (params?.space) q.append("space", params.space);
       if (params?.limit !== undefined) q.append("limit", String(params.limit));
       if (params?.type_name) q.append("type_name", params.type_name);
       const qs = q.toString();
-      return this.request<any[]>(`/projections/umap${qs ? `?${qs}` : ""}`);
+      return this.request<Array<any>>(`/projections/umap${qs ? `?${qs}` : ""}`);
     },
   };
 }
 
-export const createEmbeddrApi = (options: EmbeddrApiClientOptions) =>
-  new EmbeddrApiClient(options);
+export const createEmbeddrApi = (options: EmbeddrApiClientOptions) => new EmbeddrApiClient(options);

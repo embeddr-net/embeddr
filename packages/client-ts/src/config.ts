@@ -6,11 +6,15 @@ declare const process: { env: Record<string, string | undefined> } | undefined;
 // Environment-agnostic URL resolution.
 // Works in: Vite (import.meta.env), Node (process.env), and plain browser (window.location).
 function resolveBackendUrl(): string {
-  // 1. Vite environment variables
+  // 1. Vite environment variables — read import.meta.env via a local cast so this
+  // file compiles without `vite/client` types and without conflicting with consumers
+  // that DO have them.
   try {
-    // @ts-ignore — import.meta.env only exists in Vite
-    if (typeof import.meta !== "undefined" && import.meta.env) {
-      const env = import.meta.env as Record<string, string>;
+    const meta = import.meta as unknown as {
+      env?: Record<string, string | undefined>;
+    };
+    if (meta.env) {
+      const env = meta.env;
       if (env.VITE_EMBEDDR_BACKEND_URL) return env.VITE_EMBEDDR_BACKEND_URL;
       if (env.VITE_BACKEND_URL) return env.VITE_BACKEND_URL;
     }
@@ -45,9 +49,7 @@ const apiSuffixPattern = /\/api(\/v\d+)?$/;
 const hasApiSuffix = apiSuffixPattern.test(cleanUrl);
 
 export const BACKEND_URL = hasApiSuffix ? `${cleanUrl}` : `${cleanUrl}/api`;
-export const BASE_URL = hasApiSuffix
-  ? cleanUrl.replace(apiSuffixPattern, "")
-  : cleanUrl;
+export const BASE_URL = hasApiSuffix ? cleanUrl.replace(apiSuffixPattern, "") : cleanUrl;
 
 const logger = createLogger("EmbeddrClient");
 logger.debug("API Configuration", {

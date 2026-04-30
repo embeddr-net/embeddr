@@ -11,7 +11,7 @@
 
 /** Standard paginated list response. All list endpoints use this shape. */
 export type PaginatedResponse<T> = {
-  items: T[];
+  items: Array<T>;
   total: number;
   limit: number;
   offset: number;
@@ -62,7 +62,7 @@ export type Artifact = {
   base_type_name: string;
   uri?: string | null;
   metadata_json: Record<string, any>;
-  override_capabilities?: string[];
+  override_capabilities?: Array<string>;
   owner_user_id?: string | null;
   owner_operator_id?: string | null;
   created_at: string;
@@ -73,12 +73,12 @@ export type ArtifactCreateRequest = {
   base_type_name?: string;
   metadata_json?: Record<string, any>;
   uri?: string | null;
-  override_capabilities?: string[];
+  override_capabilities?: Array<string>;
 };
 
 export type ArtifactUpdateRequest = {
   metadata_json?: Record<string, any>;
-  override_capabilities?: string[];
+  override_capabilities?: Array<string>;
   uri?: string | null;
   type_name?: string;
   base_type_name?: string;
@@ -90,7 +90,7 @@ export type ArtifactEmbedding = {
   model_name?: string;
   plugin_name?: string;
   space?: string;
-  vector?: number[];
+  vector?: Array<number>;
   created_at?: string;
 };
 
@@ -114,8 +114,8 @@ export type ArtifactFeatureRef = {
 };
 
 export type LineageResponse = {
-  parents?: Artifact[];
-  children?: Artifact[];
+  parents?: Array<Artifact>;
+  children?: Array<Artifact>;
 };
 
 // ---------------------------------------------------------------------------
@@ -180,8 +180,8 @@ export type GraphEdge = {
 };
 
 export type GraphQueryResponse = {
-  nodes: GraphNode[];
-  edges: GraphEdge[];
+  nodes: Array<GraphNode>;
+  edges: Array<GraphEdge>;
   meta: {
     nodes_returned: number;
     edges_returned: number;
@@ -191,7 +191,7 @@ export type GraphQueryResponse = {
 };
 
 export type GraphQueryRequest = {
-  seed_ids: string[];
+  seed_ids: Array<string>;
   max_depth?: number;
   direction?: "incoming" | "outgoing" | "both";
   include_lineage?: boolean;
@@ -203,11 +203,11 @@ export type GraphQueryRequest = {
 };
 
 export type GraphQueryFilters = {
-  relation_types_include?: string[];
-  relation_types_exclude?: string[];
-  source_namespaces_include?: string[];
-  artifact_types_include?: string[];
-  artifact_base_types_include?: string[];
+  relation_types_include?: Array<string>;
+  relation_types_exclude?: Array<string>;
+  source_namespaces_include?: Array<string>;
+  artifact_types_include?: Array<string>;
+  artifact_base_types_include?: Array<string>;
 };
 
 // ---------------------------------------------------------------------------
@@ -276,8 +276,8 @@ export type LotusCapability = {
   plugin?: string | null;
   version?: string | null;
   slot?: string | null;
-  tags?: string[];
-  requires?: string[];
+  tags?: Array<string>;
+  requires?: Array<string>;
   data?: Record<string, any>;
 };
 
@@ -291,7 +291,7 @@ export type LotusListParams = {
 
 export type LotusQueryResponse = {
   query: string;
-  results: LotusResult[];
+  results: Array<LotusResult>;
 };
 
 export type LotusResult = {
@@ -337,13 +337,13 @@ export type ScannerTypeInfo = {
 export type PluginInfo = {
   name: string;
   version: string;
-  intents?: string[];
-  actions?: PluginAction[];
-  panels?: PluginPanel[];
-  docks?: PluginDock[];
-  pages?: PluginPage[];
-  widgets?: PluginWidget[];
-  frontend_actions?: PluginFrontendAction[];
+  intents?: Array<string>;
+  actions?: Array<PluginAction>;
+  panels?: Array<PluginPanel>;
+  docks?: Array<PluginDock>;
+  pages?: Array<PluginPage>;
+  widgets?: Array<PluginWidget>;
+  frontend_actions?: Array<PluginFrontendAction>;
   url?: string;
   css_url?: string;
 };
@@ -450,7 +450,7 @@ export type InstanceProfile = {
 export type WorkerInfo = {
   worker_id: string;
   name?: string | null;
-  capabilities: string[];
+  capabilities: Array<string>;
   status: string;
   current_job_id?: string | null;
   connected_at?: string | null;
@@ -488,7 +488,7 @@ export type AuthSessionInfo = {
   display_name?: string | null;
   operator_name?: string | null;
   is_admin: boolean;
-  permissions: string[];
+  permissions: Array<string>;
 };
 
 // ---------------------------------------------------------------------------

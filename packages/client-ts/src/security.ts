@@ -34,7 +34,7 @@ export type AuthSessionInfo = {
   operator?: SessionOperatorInfo | null;
   user?: SessionUserInfo | null;
   client_key?: SessionClientKeyInfo | null;
-  permissions: string[];
+  permissions: Array<string>;
 };
 
 export type SessionOperatorInfo = {
@@ -57,8 +57,8 @@ export type SessionClientKeyInfo = {
   id: string;
   name: string;
   key_prefix?: string | null;
-  scopes: string[];
-  permissions: string[];
+  scopes: Array<string>;
+  permissions: Array<string>;
   is_active: boolean;
   expires_at?: string | null;
   last_used_at?: string | null;
@@ -83,7 +83,7 @@ export type SecurityRole = {
   name: string;
   description?: string | null;
   is_system: boolean;
-  permissions: string[];
+  permissions: Array<string>;
 };
 
 export type SecurityUser = {
@@ -93,8 +93,8 @@ export type SecurityUser = {
   avatar_url?: string | null;
   is_admin: boolean;
   is_active?: boolean;
-  roles: string[];
-  role_ids: string[];
+  roles: Array<string>;
+  role_ids: Array<string>;
   operator_id?: string | null;
 };
 
@@ -107,8 +107,8 @@ export type ApiKeySummary = {
   owner_avatar_url?: string | null;
   name: string;
   key_prefix: string;
-  scopes: string[];
-  permissions: string[];
+  scopes: Array<string>;
+  permissions: Array<string>;
   is_active: boolean;
   last_used_at?: string | null;
   expires_at?: string | null;
@@ -158,19 +158,19 @@ export type LoginResponse = {
 export type RoleCreateRequest = {
   name: string;
   description?: string | null;
-  permissions?: string[];
+  permissions?: Array<string>;
 };
 
 export type RoleUpdateRequest = {
   description?: string | null;
-  permissions?: string[] | null;
+  permissions?: Array<string> | null;
 };
 
 export type UserCreateRequest = {
   username: string;
   display_name?: string | null;
   is_admin?: boolean;
-  role_ids?: string[];
+  role_ids?: Array<string>;
   password?: string | null;
 };
 
@@ -178,21 +178,21 @@ export type UserUpdateRequest = {
   display_name?: string | null;
   avatar_url?: string | null;
   is_admin?: boolean | null;
-  role_ids?: string[] | null;
+  role_ids?: Array<string> | null;
   password?: string | null;
 };
 
 export type ApiKeyCreateRequest = {
   user_id: string;
   name: string;
-  scopes?: string[];
-  permissions?: string[];
+  scopes?: Array<string>;
+  permissions?: Array<string>;
 };
 
 export type ApiKeySelfCreateRequest = {
   name: string;
-  scopes?: string[];
-  permissions?: string[];
+  scopes?: Array<string>;
+  permissions?: Array<string>;
 };
 
 export type ApiKeyCreateResponse = {
@@ -204,11 +204,11 @@ export type ApiKeyCreateResponse = {
 };
 
 export type PermissionsResponse = {
-  permissions: string[];
+  permissions: Array<string>;
   presets: {
-    admin: string[];
-    editor: string[];
-    viewer: string[];
+    admin: Array<string>;
+    editor: Array<string>;
+    viewer: Array<string>;
   };
 };
 
@@ -264,8 +264,7 @@ async function securityFetch<T>(
  * ```
  */
 export function createSecurityClient(config: SecurityClientConfig) {
-  const fetch = <T>(path: string, options?: RequestInit) =>
-    securityFetch<T>(config, path, options);
+  const fetch = <T>(path: string, options?: RequestInit) => securityFetch<T>(config, path, options);
 
   return {
     // ── Public / Self-service ──────────────────────────────────────────
@@ -328,12 +327,12 @@ export function createSecurityClient(config: SecurityClientConfig) {
     // ── Admin: Operators ──────────────────────────────────────────────
 
     /** List all operators. Admin only. */
-    listOperators: () => fetch<{ items: OperatorSummary[] }>("/operators"),
+    listOperators: () => fetch<{ items: Array<OperatorSummary> }>("/operators"),
 
     // ── Admin: Roles ──────────────────────────────────────────────────
 
     /** List all roles. Admin only. */
-    listRoles: () => fetch<{ items: SecurityRole[] }>("/roles"),
+    listRoles: () => fetch<{ items: Array<SecurityRole> }>("/roles"),
 
     /** Create a new role. Admin only. */
     createRole: (payload: RoleCreateRequest) =>
@@ -358,7 +357,7 @@ export function createSecurityClient(config: SecurityClientConfig) {
     // ── Admin: Users ──────────────────────────────────────────────────
 
     /** List all users. Admin only. */
-    listUsers: () => fetch<{ items: SecurityUser[] }>("/users"),
+    listUsers: () => fetch<{ items: Array<SecurityUser> }>("/users"),
 
     /** Create a new user. Admin only. */
     createUser: (payload: UserCreateRequest) =>
@@ -384,7 +383,7 @@ export function createSecurityClient(config: SecurityClientConfig) {
     // ── Admin: API Keys ───────────────────────────────────────────────
 
     /** List all API keys. Admin only. */
-    listKeys: () => fetch<{ items: ApiKeySummary[] }>("/keys"),
+    listKeys: () => fetch<{ items: Array<ApiKeySummary> }>("/keys"),
 
     /** Create an API key for any user. Admin only. */
     createKey: (payload: ApiKeyCreateRequest) =>

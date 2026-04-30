@@ -75,7 +75,7 @@ export type ExecutionEvent = {
 export type ExecutionDetail = ExecutionSummary & {
   inputs: Record<string, unknown>;
   outputs?: Record<string, unknown> | null;
-  events: ExecutionEvent[];
+  events: Array<ExecutionEvent>;
 };
 
 export type ExecutionArtifactLink = {
@@ -92,7 +92,7 @@ export type ExecutionArtifactLink = {
 // ---------------------------------------------------------------------------
 
 export type ServerLogsResponse = {
-  entries: string[];
+  entries: Array<string>;
   count: number;
   limit: number;
 };
@@ -122,7 +122,7 @@ export type DebugStatusResponse = {
   lotus: {
     actions: number;
     features: number;
-    plugins: string[];
+    plugins: Array<string>;
   };
 };
 
@@ -140,7 +140,7 @@ export type OperatorArtifactBreakdown = {
 export type ArtifactExplorerResponse = {
   total_artifacts: number;
   root_artifacts: number;
-  operator_breakdown: OperatorArtifactBreakdown[];
+  operator_breakdown: Array<OperatorArtifactBreakdown>;
   recent_activity: {
     last_hour: number;
     last_24h: number;
@@ -166,7 +166,7 @@ export type AutomationRule = {
   is_active: boolean;
   trigger_event: string;
   trigger_conditions: Record<string, unknown>;
-  actions: Record<string, unknown>[];
+  actions: Array<Record<string, unknown>>;
   metadata_json: Record<string, unknown>;
   created_at: string;
   updated_at: string;
@@ -178,7 +178,7 @@ export type AutomationStatusResponse = {
 };
 
 export type AutomationListResponse = {
-  items: AutomationRule[];
+  items: Array<AutomationRule>;
   total: number;
 };
 
@@ -189,7 +189,7 @@ export type AutomationUpsertPayload = {
   is_active?: boolean;
   trigger_event?: string;
   trigger_conditions?: Record<string, unknown>;
-  actions?: Record<string, unknown>[];
+  actions?: Array<Record<string, unknown>>;
   metadata_json?: Record<string, unknown>;
 };
 
@@ -205,9 +205,9 @@ export type AutomationUpsertResponse = {
 export type WorkerSummary = {
   worker_id: string;
   name: string;
-  tags: string[];
-  capabilities: string[];
-  plugins: string[];
+  tags: Array<string>;
+  capabilities: Array<string>;
+  plugins: Array<string>;
   max_concurrent_jobs: number;
   system_info: Record<string, unknown>;
   status: "online" | "draining" | "stale";
@@ -218,7 +218,7 @@ export type WorkerSummary = {
 };
 
 export type WorkerListResponse = {
-  items: WorkerSummary[];
+  items: Array<WorkerSummary>;
   total: number;
 };
 
@@ -238,7 +238,7 @@ export type WorkerJobDetail = WorkerJob & {
 };
 
 export type WorkerJobListResponse = {
-  items: WorkerJob[];
+  items: Array<WorkerJob>;
   total: number;
 };
 
@@ -259,7 +259,7 @@ export type ManagedResourceInfo = {
 };
 
 export type ResourcesResponse = {
-  resources: ManagedResourceInfo[];
+  resources: Array<ManagedResourceInfo>;
   total_memory_bytes: number;
 };
 
@@ -311,7 +311,7 @@ async function systemFetch<T>(
 }
 
 function buildQuery(params: Record<string, unknown>): string {
-  const parts: string[] = [];
+  const parts: Array<string> = [];
   for (const [k, v] of Object.entries(params)) {
     if (v !== undefined && v !== null && v !== "") {
       parts.push(`${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`);
@@ -331,15 +331,14 @@ function buildQuery(params: Record<string, unknown>): string {
  * ```
  */
 export function createSystemClient(config: SystemClientConfig) {
-  const f = <T>(path: string, options?: RequestInit) =>
-    systemFetch<T>(config, path, options);
+  const f = <T>(path: string, options?: RequestInit) => systemFetch<T>(config, path, options);
 
   return {
     // ── Executions ────────────────────────────────────────────────────
 
     /** List executions with optional filters. */
     listExecutions: (params: ExecutionListParams = {}) =>
-      f<ExecutionSummary[]>(`/executions${buildQuery(params)}`),
+      f<Array<ExecutionSummary>>(`/executions${buildQuery(params)}`),
 
     /** Get full execution detail including events. */
     getExecution: (executionId: string) =>
@@ -347,15 +346,15 @@ export function createSystemClient(config: SystemClientConfig) {
 
     /** List events for a specific execution. */
     listExecutionEvents: (executionId: string, limit = 200) =>
-      f<ExecutionEvent[]>(`/executions/${executionId}/events?limit=${limit}`),
+      f<Array<ExecutionEvent>>(`/executions/${executionId}/events?limit=${limit}`),
 
     /** List artifacts linked to an execution. */
     listExecutionArtifacts: (executionId: string) =>
-      f<ExecutionArtifactLink[]>(`/executions/${executionId}/artifacts`),
+      f<Array<ExecutionArtifactLink>>(`/executions/${executionId}/artifacts`),
 
     /** List child executions. */
     listChildExecutions: (executionId: string) =>
-      f<ExecutionSummary[]>(`/executions/${executionId}/children`),
+      f<Array<ExecutionSummary>>(`/executions/${executionId}/children`),
 
     // ── Server Logs ───────────────────────────────────────────────────
 
@@ -371,18 +370,15 @@ export function createSystemClient(config: SystemClientConfig) {
     // ── Artifact Explorer ─────────────────────────────────────────────
 
     /** Per-operator artifact breakdown with recent activity. */
-    artifactExplorer: () =>
-      f<ArtifactExplorerResponse>("/system/artifact-explorer"),
+    artifactExplorer: () => f<ArtifactExplorerResponse>("/system/artifact-explorer"),
 
     /** Artifact type counts grouped by type_name and base_type_name. */
-    artifactTypeCounts: () =>
-      f<ArtifactTypeCountsResponse>("/system/artifact-type-counts"),
+    artifactTypeCounts: () => f<ArtifactTypeCountsResponse>("/system/artifact-type-counts"),
 
     // ── Automations ─────────────────────────────────────────────────
 
     /** Get automation status counts. */
-    automationStatus: () =>
-      f<AutomationStatusResponse>("/system/automation/status"),
+    automationStatus: () => f<AutomationStatusResponse>("/system/automation/status"),
 
     /** List all automation rules. */
     listAutomations: () => f<AutomationListResponse>("/system/automation/list"),
@@ -409,17 +405,15 @@ export function createSystemClient(config: SystemClientConfig) {
 
     /** Get current ingestion pipeline config. */
     getIngestionPipeline: () =>
-      f<{ pipeline_id: string | null; raw: Record<string, unknown> }>(
-        "/system/ingestion/pipeline",
-      ),
+      f<{ pipeline_id: string | null; raw: Record<string, unknown> }>("/system/ingestion/pipeline"),
 
     /** Apply default ingestion automation. */
-    applyIngestionDefaults: (enabledPlugins?: string[]) =>
+    applyIngestionDefaults: (enabledPlugins?: Array<string>) =>
       f<{
         ok: boolean;
         automation_id: string;
         pipeline_id: string | null;
-        actions: Record<string, unknown>[];
+        actions: Array<Record<string, unknown>>;
       }>("/system/ingestion/defaults", {
         method: "POST",
         body: JSON.stringify({
@@ -452,8 +446,7 @@ export function createSystemClient(config: SystemClientConfig) {
       f<WorkerJobListResponse>(`/workers/jobs${buildQuery(params)}`),
 
     /** Get details of a specific worker job. */
-    getWorkerJob: (jobId: string) =>
-      f<WorkerJobDetail>(`/workers/jobs/${jobId}`),
+    getWorkerJob: (jobId: string) => f<WorkerJobDetail>(`/workers/jobs/${jobId}`),
 
     /** Cancel a worker job. */
     cancelWorkerJob: (jobId: string) =>

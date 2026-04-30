@@ -1,19 +1,11 @@
 export type ApiBasePath = "/api" | "/api/v1" | "/api/v2";
 
-export const normalizeBackendUrl = (url: string) =>
-  url.trim().replace(/\/+$/, "");
+export const normalizeBackendUrl = (url: string) => url.trim().replace(/\/+$/, "");
 
-export const resolveApiBase = (
-  backendUrl: string,
-  apiBasePath: ApiBasePath = "/api",
-) => {
+export const resolveApiBase = (backendUrl: string, apiBasePath: ApiBasePath = "/api") => {
   const base = normalizeBackendUrl(backendUrl);
   if (!base) return "";
-  if (
-    base.endsWith("/api") ||
-    base.endsWith("/api/v1") ||
-    base.endsWith("/api/v2")
-  ) {
+  if (base.endsWith("/api") || base.endsWith("/api/v1") || base.endsWith("/api/v2")) {
     return base;
   }
   return `${base}${apiBasePath}`;

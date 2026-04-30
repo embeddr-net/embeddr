@@ -76,18 +76,18 @@ type Listener<T> = (payload: T) => void;
 class MiniEmitter<TMap extends Record<string, any>> {
   private subs = new Map<keyof TMap, Set<Listener<any>>>();
 
-  on<K extends keyof TMap>(event: K, listener: Listener<TMap[K]>): () => void {
+  on<TKey extends keyof TMap>(event: TKey, listener: Listener<TMap[TKey]>): () => void {
     if (!this.subs.has(event)) this.subs.set(event, new Set());
     this.subs.get(event)!.add(listener);
     return () => this.off(event, listener);
   }
 
-  off<K extends keyof TMap>(event: K, listener: Listener<TMap[K]>): void {
+  off<TKey extends keyof TMap>(event: TKey, listener: Listener<TMap[TKey]>): void {
     this.subs.get(event)?.delete(listener);
   }
 
-  emit<K extends keyof TMap>(event: K, payload?: TMap[K]): void {
-    for (const fn of this.subs.get(event) ?? []) fn(payload as TMap[K]);
+  emit<TKey extends keyof TMap>(event: TKey, payload?: TMap[TKey]): void {
+    for (const fn of this.subs.get(event) ?? []) fn(payload);
   }
 
   removeAll(): void {
@@ -123,36 +123,34 @@ export interface EmbeddrWebSocket {
   readonly clientId: string | null;
 
   /** Open the WebSocket connection */
-  connect(): void;
+  connect: () => void;
   /** Close the WebSocket connection (stops reconnection) */
-  disconnect(): void;
+  disconnect: () => void;
   /** Send a JSON message to the server */
-  send(payload: Record<string, any>): void;
+  send: (payload: Record<string, any>) => void;
 
   /** Subscribe to events */
-  on<K extends keyof EmbeddrWSEventMap>(
-    event: K,
-    listener: (payload: EmbeddrWSEventMap[K]) => void,
-  ): () => void;
+  on: <TKey extends keyof EmbeddrWSEventMap>(
+    event: TKey,
+    listener: (payload: EmbeddrWSEventMap[TKey]) => void,
+  ) => () => void;
   /** Unsubscribe from events */
-  off<K extends keyof EmbeddrWSEventMap>(
-    event: K,
-    listener: (payload: EmbeddrWSEventMap[K]) => void,
-  ): void;
+  off: <TKey extends keyof EmbeddrWSEventMap>(
+    event: TKey,
+    listener: (payload: EmbeddrWSEventMap[TKey]) => void,
+  ) => void;
 
   /** Fetch debug client sessions from REST endpoint */
-  refreshClients(): Promise<{
-    clients: string[];
-    sessions: ClientSessionInfo[];
+  refreshClients: () => Promise<{
+    clients: Array<string>;
+    sessions: Array<ClientSessionInfo>;
   }>;
 
   /** Destroy the client (disconnect + remove all listeners) */
-  destroy(): void;
+  destroy: () => void;
 }
 
-export function createEmbeddrWebSocket(
-  config: EmbeddrWSConfig,
-): EmbeddrWebSocket {
+export function createEmbeddrWebSocket(config: EmbeddrWSConfig): EmbeddrWebSocket {
   const {
     backendUrl,
     apiKey,
@@ -230,10 +228,7 @@ export function createEmbeddrWebSocket(
 
   const doConnect = () => {
     if (!backendUrl) return;
-    if (
-      ws?.readyState === WebSocket.OPEN ||
-      ws?.readyState === WebSocket.CONNECTING
-    ) {
+    if (ws?.readyState === WebSocket.OPEN || ws?.readyState === WebSocket.CONNECTING) {
       return;
     }
 
@@ -307,8 +302,8 @@ export function createEmbeddrWebSocket(
   };
 
   const refreshClients = async (): Promise<{
-    clients: string[];
-    sessions: ClientSessionInfo[];
+    clients: Array<string>;
+    sessions: Array<ClientSessionInfo>;
   }> => {
     if (!backendUrl) return { clients: [], sessions: [] };
     let base = normalizeBackendUrl(backendUrl);

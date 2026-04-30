@@ -18,13 +18,10 @@ export type ThemePack = {
 };
 
 export type ThemePackIndex = {
-  packs: ThemePack[];
+  packs: Array<ThemePack>;
 };
 
-export const normalizeThemePacks = (
-  index: ThemePackIndex,
-  assetBase: string,
-): ThemePack[] => {
+export const normalizeThemePacks = (index: ThemePackIndex, assetBase: string): Array<ThemePack> => {
   return (index.packs || []).map((pack) => ({
     ...pack,
     iconUrl:

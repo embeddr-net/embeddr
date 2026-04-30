@@ -1,8 +1,8 @@
-import { normalizeThemePacks, type ThemePack } from "./theme-packs";
-import type { ThemePackIndex } from "./theme-packs";
-import type { ApiBasePath } from "./url";
+import { normalizeThemePacks } from "./theme-packs";
 import { resolveApiBase, resolveAssetBase } from "./url";
 import { createSecurityClient } from "./security";
+import type { ThemePack, ThemePackIndex } from "./theme-packs";
+import type { ApiBasePath } from "./url";
 
 type EmbeddrClientConfig = {
   backendUrl: string;
@@ -34,11 +34,7 @@ type PluginCallParams = {
   body?: unknown;
 };
 
-const requestJson = async <T>(
-  url: string,
-  apiKey?: string,
-  init: RequestInit = {},
-): Promise<T> => {
+const requestJson = async <T>(url: string, apiKey?: string, init: RequestInit = {}): Promise<T> => {
   const headers = new Headers(init.headers || {});
   if (apiKey) {
     headers.set("X-API-Key", apiKey);
@@ -66,8 +62,7 @@ export const createEmbeddrClient = ({
   const apiBase = resolveApiBase(backendUrl, apiBasePath);
   const assetBase = resolveAssetBase(backendUrl);
 
-  const get = async <T>(path: string) =>
-    requestJson<T>(`${apiBase}${path}`, apiKey);
+  const get = async <T>(path: string) => requestJson<T>(`${apiBase}${path}`, apiKey);
 
   return {
     /** Raw base URLs for advanced usage */
@@ -79,15 +74,12 @@ export const createEmbeddrClient = ({
       list: async (params: ArtifactListParams = {}) => {
         if (!apiBase) return { items: [] };
         const search = new URLSearchParams();
-        if (params.limit !== undefined)
-          search.set("limit", String(params.limit));
-        if (params.offset !== undefined)
-          search.set("offset", String(params.offset));
+        if (params.limit !== undefined) search.set("limit", String(params.limit));
+        if (params.offset !== undefined) search.set("offset", String(params.offset));
         if (params.type_name) search.set("type_name", params.type_name);
         if (params.media_type) search.set("media_type", params.media_type);
         if (params.sort) search.set("sort", params.sort);
-        if (params.ids?.length)
-          params.ids.forEach((id) => search.append("ids", id));
+        if (params.ids?.length) params.ids.forEach((id) => search.append("ids", id));
         const qs = search.toString();
         return requestJson<{ items: Array<any>; count?: number }>(
           `${apiBase}/artifacts/${qs ? `?${qs}` : ""}`,
@@ -103,9 +95,7 @@ export const createEmbeddrClient = ({
         const search = new URLSearchParams();
         if (variant) search.set("variant", variant);
         const qs = search.toString();
-        return get<any>(
-          `/artifacts/${encodeURIComponent(id)}/resolve${qs ? `?${qs}` : ""}`,
-        );
+        return get<any>(`/artifacts/${encodeURIComponent(id)}/resolve${qs ? `?${qs}` : ""}`);
       },
       contentUrl: (id: string) => {
         if (!apiBase) return "";
@@ -125,10 +115,8 @@ export const createEmbeddrClient = ({
         if (params.kind) search.set("kind", params.kind);
         if (params.plugin) search.set("plugin", params.plugin);
         if (params.slot) search.set("slot", params.slot);
-        if (params.limit !== undefined)
-          search.set("limit", String(params.limit));
-        if (params.offset !== undefined)
-          search.set("offset", String(params.offset));
+        if (params.limit !== undefined) search.set("limit", String(params.limit));
+        if (params.offset !== undefined) search.set("offset", String(params.offset));
         const qs = search.toString();
         return requestJson<{ items: Array<any>; total?: number }>(
           `${apiBase}/lotus/list${qs ? `?${qs}` : ""}`,
@@ -140,21 +128,16 @@ export const createEmbeddrClient = ({
         return requestJson<any>(
           `${apiBase}/lotus/${encodeURIComponent(capId)}`,
           apiKey,
-          input
-            ? { method: "POST", body: JSON.stringify(input) }
-            : { method: "POST" },
+          input ? { method: "POST", body: JSON.stringify(input) } : { method: "POST" },
         );
       },
     },
 
     /** Theme packs */
     themes: {
-      list: async (): Promise<ThemePack[]> => {
+      list: async (): Promise<Array<ThemePack>> => {
         if (!apiBase) return [];
-        const data = await requestJson<ThemePackIndex>(
-          `${apiBase}/themes`,
-          apiKey,
-        );
+        const data = await requestJson<ThemePackIndex>(`${apiBase}/themes`, apiKey);
         return normalizeThemePacks(data, assetBase);
       },
     },
@@ -165,12 +148,7 @@ export const createEmbeddrClient = ({
         if (!apiBase) return { items: [] };
         return get<any>("/plugins");
       },
-      call: async <T = any>({
-        pluginId,
-        path,
-        method = "GET",
-        body,
-      }: PluginCallParams) => {
+      call: async <T = any>({ pluginId, path, method = "GET", body }: PluginCallParams) => {
         if (!apiBase) return null;
         const url = `${apiBase}/plugins/${encodeURIComponent(pluginId)}${path.startsWith("/") ? path : `/${path}`}`;
         return requestJson<T>(url, apiKey, {
@@ -192,8 +170,7 @@ export const createEmbeddrClient = ({
       if (params.plugin) search.set("plugin", params.plugin);
       if (params.slot) search.set("slot", params.slot);
       if (params.limit !== undefined) search.set("limit", String(params.limit));
-      if (params.offset !== undefined)
-        search.set("offset", String(params.offset));
+      if (params.offset !== undefined) search.set("offset", String(params.offset));
       const qs = search.toString();
       return requestJson<{ items: Array<any>; total?: number }>(
         `${apiBase}/lotus/list${qs ? `?${qs}` : ""}`,
@@ -206,18 +183,13 @@ export const createEmbeddrClient = ({
       return requestJson<any>(
         `${apiBase}/lotus/${encodeURIComponent(capId)}`,
         apiKey,
-        input
-          ? { method: "POST", body: JSON.stringify(input) }
-          : { method: "POST" },
+        input ? { method: "POST", body: JSON.stringify(input) } : { method: "POST" },
       );
     },
     /** @deprecated Use `client.themes.list()` */
-    listThemePacks: async (): Promise<ThemePack[]> => {
+    listThemePacks: async (): Promise<Array<ThemePack>> => {
       if (!apiBase) return [];
-      const data = await requestJson<ThemePackIndex>(
-        `${apiBase}/themes`,
-        apiKey,
-      );
+      const data = await requestJson<ThemePackIndex>(`${apiBase}/themes`, apiKey);
       return normalizeThemePacks(data, assetBase);
     },
     /** @deprecated Use `client.artifacts.list()` */
@@ -225,13 +197,11 @@ export const createEmbeddrClient = ({
       if (!apiBase) return { items: [] };
       const search = new URLSearchParams();
       if (params.limit !== undefined) search.set("limit", String(params.limit));
-      if (params.offset !== undefined)
-        search.set("offset", String(params.offset));
+      if (params.offset !== undefined) search.set("offset", String(params.offset));
       if (params.type_name) search.set("type_name", params.type_name);
       if (params.media_type) search.set("media_type", params.media_type);
       if (params.sort) search.set("sort", params.sort);
-      if (params.ids?.length)
-        params.ids.forEach((id) => search.append("ids", id));
+      if (params.ids?.length) params.ids.forEach((id) => search.append("ids", id));
       const qs = search.toString();
       return requestJson<{ items: Array<any>; count?: number }>(
         `${apiBase}/artifacts/${qs ? `?${qs}` : ""}`,
@@ -249,9 +219,7 @@ export const createEmbeddrClient = ({
       const search = new URLSearchParams();
       if (variant) search.set("variant", variant);
       const qs = search.toString();
-      return get<any>(
-        `/artifacts/${encodeURIComponent(id)}/resolve${qs ? `?${qs}` : ""}`,
-      );
+      return get<any>(`/artifacts/${encodeURIComponent(id)}/resolve${qs ? `?${qs}` : ""}`);
     },
     /** @deprecated Use `client.artifacts.contentUrl()` */
     getArtifactContentUrl: (id: string) => {
@@ -261,9 +229,4 @@ export const createEmbeddrClient = ({
   };
 };
 
-export type {
-  EmbeddrClientConfig,
-  LotusListParams,
-  ArtifactListParams,
-  PluginCallParams,
-};
+export type { EmbeddrClientConfig, LotusListParams, ArtifactListParams, PluginCallParams };

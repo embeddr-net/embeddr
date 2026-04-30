@@ -22,7 +22,7 @@ export interface EmbeddrOAuthConfig {
 
 export interface AuthFlowOptions {
   /** Scopes to request (e.g. ["artifacts:read", "themes:read"]) */
-  scopes: string[];
+  scopes: Array<string>;
   /** Where Embeddr redirects after consent */
   redirectUri: string;
   /** Optional state param for CSRF protection */
@@ -35,9 +35,9 @@ export interface EmbeddrAuthDiscovery {
   token_endpoint: string;
   consent_endpoint: string;
   service_client_registration_endpoint: string;
-  scopes_supported: string[];
-  grant_types_supported: string[];
-  code_challenge_methods_supported: string[];
+  scopes_supported: Array<string>;
+  grant_types_supported: Array<string>;
+  code_challenge_methods_supported: Array<string>;
 }
 
 export interface TokenResponse {
@@ -87,10 +87,7 @@ const EXPIRES_KEY = `${STORAGE_PREFIX}expires_at`;
 
 // ── First-party secret derivation ─────────────────────────────────────
 
-async function deriveFirstPartySecret(
-  authSalt: string,
-  clientId: string,
-): Promise<string> {
+async function deriveFirstPartySecret(authSalt: string, clientId: string): Promise<string> {
   const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey(
     "raw",
@@ -151,12 +148,8 @@ export function createEmbeddrOAuth(config: EmbeddrOAuthConfig) {
    * Extracts the authorization code from the URL, exchanges it for a token,
    * and stores the token.
    */
-  async function handleCallback(
-    searchParams?: string,
-  ): Promise<TokenResponse> {
-    const params = new URLSearchParams(
-      searchParams ?? window.location.search,
-    );
+  async function handleCallback(searchParams?: string): Promise<TokenResponse> {
+    const params = new URLSearchParams(searchParams ?? window.location.search);
 
     const error = params.get("error");
     if (error) {
@@ -212,10 +205,7 @@ export function createEmbeddrOAuth(config: EmbeddrOAuthConfig) {
 
     // Store token
     localStorage.setItem(TOKEN_KEY, token.access_token);
-    localStorage.setItem(
-      EXPIRES_KEY,
-      String(Date.now() + token.expires_in * 1000),
-    );
+    localStorage.setItem(EXPIRES_KEY, String(Date.now() + token.expires_in * 1000));
 
     // Clean up PKCE state
     sessionStorage.removeItem(VERIFIER_KEY);
