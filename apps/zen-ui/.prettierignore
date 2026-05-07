@@ -1,0 +1,11 @@
+dist
+dev-dist
+coverage
+node_modules
+pnpm-lock.yaml
+.github
+.tanstack
+public
+
+# auto-generated
+src/routeTree.gen.ts
