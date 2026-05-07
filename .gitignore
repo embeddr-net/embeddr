@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.venv/
+__pycache__/
+*.egg-info/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.turbo/
+
+# Logs
+*.log
+
+# Lock files are kept at the root only — child packages are workspace members
+apps/*/pnpm-lock.yaml
+apps/*/uv.lock
+packages/*/pnpm-lock.yaml
+packages/*/uv.lock

@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Auto-link plain version ranges (e.g. ^0.2.0-alpha.3) to local workspace
+# members. Lets each package keep publishable version specifiers while still
+# resolving to the local copy during development.
+link-workspace-packages: true
+prefer-workspace-packages: true
