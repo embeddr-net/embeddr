@@ -18,11 +18,21 @@ router = APIRouter(
 def _get_themes_root() -> Path | None:
     """Resolve the themes directory.
 
-    Priority: EMBEDDR_THEMES_DIR env > data_dir/themes > repo-relative fallback.
+    Priority:
+        1. EMBEDDR_THEMES_DIR env  (explicit override)
+        2. <plugins-dir>/themes    (themes ship alongside plugins, the going-forward convention)
+        3. <data-dir>/themes       (legacy install location, kept for back-compat)
+        4. Monorepo dev fallback   (walk up to pnpm-workspace.yaml, look at plugins/themes)
     """
     configured = (os.environ.get("EMBEDDR_THEMES_DIR") or "").strip()
     if configured:
         p = Path(configured)
+        if p.exists():
+            return p
+
+    plugins_dir = (os.environ.get("EMBEDDR_PLUGINS_DIR") or "").strip()
+    if plugins_dir:
+        p = Path(plugins_dir) / "themes"
         if p.exists():
             return p
 
@@ -35,12 +45,13 @@ def _get_themes_root() -> Path | None:
         pass
 
     try:
-        cli_root = Path(__file__).resolve().parents[4]
-        repo_root = cli_root.parent
-        themes_root = repo_root / "embeddr-themes" / "themes"
-        return themes_root if themes_root.exists() else None
+        for parent in Path(__file__).resolve().parents:
+            if (parent / "pnpm-workspace.yaml").exists():
+                p = parent / "plugins" / "themes"
+                return p if p.exists() else None
     except Exception:
-        return None
+        pass
+    return None
 
 
 @router.get("")

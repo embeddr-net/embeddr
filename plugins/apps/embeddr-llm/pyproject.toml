@@ -1,0 +1,18 @@
+[project]
+name = "embeddr-llm"
+version = "1.0.0"
+description = "LLM chat, tool calling, and artifact integration."
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+type = "app"
+display_name = "Embeddr LLM"
+tags = ["llm", "chat", "ai", "tools"]
+author = "Embeddr Labs"
+license = "Apache-2.0"
+
+[tool.embeddr.frontend]
+entry = "ui/index.ts"
+
+[tool.embeddr.frontend.define]
+__EMBEDDR_PLUGIN_VERSION__ = '"1.0.0"'

@@ -1,0 +1,45 @@
+:root {
+  --embeddr-overlay-glow: 0 0 40px oklch(0.72 0.21 280 / 35%);
+  --embeddr-aurora-panel-edge: oklch(0.72 0.21 280 / 35%);
+}
+
+.embeddr .embeddr-draggable-panel,
+.embeddr .video-controls {
+  backdrop-filter: blur(18px);
+  box-shadow: var(--embeddr-overlay-glow);
+}
+
+.embeddr .embeddr-panel-shell {
+  border-color: var(--embeddr-aurora-panel-edge);
+}
+
+.embeddr .embeddr-panel-header,
+.embeddr .embeddr-draggable-panel > div:first-child {
+  background: linear-gradient(
+    120deg,
+    oklch(0.22 0.06 260 / 70%),
+    oklch(0.34 0.1 290 / 70%)
+  ) !important;
+  border-color: oklch(0.45 0.1 280 / 45%) !important;
+}
+
+.embeddr .embeddr-panel-tab-active {
+  box-shadow: 0 0 18px oklch(0.72 0.21 280 / 35%);
+}
+
+.embeddr .embeddr-command-bar {
+  background: linear-gradient(
+    120deg,
+    oklch(0.18 0.04 260 / 90%),
+    oklch(0.28 0.08 290 / 90%)
+  );
+  border-color: oklch(0.4 0.08 280 / 50%);
+}
+
+.embeddr .embeddr-loading-overlay {
+  background: radial-gradient(
+    circle at 30% 30%,
+    oklch(0.72 0.21 280 / 40%),
+    oklch(0.16 0.02 270 / 90%)
+  );
+}

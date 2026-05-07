@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" fill="none">
+  <defs>
+    <linearGradient id="rm-banner-bg" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCFBF8"/>
+      <stop offset="1" stop-color="#EEE9DE"/>
+    </linearGradient>
+    <linearGradient id="rm-gold" x1="70" y1="220" x2="692" y2="342" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E2C98B"/>
+      <stop offset="1" stop-color="#C9A34C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#rm-banner-bg)"/>
+  <g opacity="0.55" stroke="#C3CBD6" stroke-width="2">
+    <path d="M0 64C138 44 222 86 360 64C526 37 640 17 790 26C952 36 1060 88 1200 72"/>
+    <path d="M0 136C140 116 248 162 392 140C552 116 678 84 840 94C980 104 1088 148 1200 132"/>
+    <path d="M0 212C156 196 246 238 400 216C552 194 662 162 828 170C984 178 1098 232 1200 214"/>
+  </g>
+  <rect x="72" y="220" width="620" height="122" rx="18" fill="#F5F1E8" stroke="url(#rm-gold)" stroke-width="3"/>
+  <rect x="84" y="232" width="596" height="98" rx="14" fill="none" stroke="#D6BC7A" stroke-opacity="0.66"/>
+  <g stroke="#CFB06A" stroke-opacity="0.75" stroke-width="2">
+    <path d="M104 262H282M308 262H372M398 262H518M544 262H622"/>
+    <path d="M104 294H218M244 294H348M374 294H472M498 294H622"/>
+  </g>
+  <text x="760" y="238" fill="#B18733" font-size="46" font-family="Arial" letter-spacing="4">ROYAL MARBLE</text>
+  <text x="760" y="284" fill="#7D6B45" font-size="18" font-family="Arial" letter-spacing="3">PRISTINE GOLD INFUSION</text>
+</svg>

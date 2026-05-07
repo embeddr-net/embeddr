@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" fill="none">
+  <defs>
+    <linearGradient id="cy-banner-bg" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F1A2D"/>
+      <stop offset="1" stop-color="#172A45"/>
+    </linearGradient>
+    <radialGradient id="cy-red-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1010 34) rotate(140) scale(420 220)">
+      <stop stop-color="#FF355E" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#FF355E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#cy-banner-bg)"/>
+  <rect width="1200" height="400" fill="url(#cy-red-glow)"/>
+  <g opacity="0.44" stroke="#839FBE" stroke-width="2">
+    <path d="M72 90H292L320 64H420L446 90H640"/>
+    <path d="M72 130H254L282 104H364L392 130H640"/>
+    <path d="M72 170H220L248 144H326L354 170H640"/>
+  </g>
+  <rect x="72" y="220" width="620" height="122" rx="18" fill="#112038" stroke="#FF4068" stroke-opacity="0.84" stroke-width="3"/>
+  <g stroke="#95AAC8" stroke-opacity="0.62" stroke-width="2">
+    <path d="M104 262H284M310 262H372M398 262H520M546 262H622"/>
+    <path d="M104 294H224M250 294H350M378 294H474M500 294H622"/>
+  </g>
+  <circle cx="664" cy="238" r="10" fill="#FF1B45"/>
+  <text x="760" y="238" fill="#FF6B86" font-size="46" font-family="Arial" letter-spacing="5">CYTRIX</text>
+  <text x="760" y="284" fill="#A8BDD8" font-size="18" font-family="Arial" letter-spacing="3">NEON NAVY CONTROL SURFACE</text>
+</svg>

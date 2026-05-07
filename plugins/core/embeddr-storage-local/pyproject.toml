@@ -1,0 +1,19 @@
+[project]
+name = "embeddr-storage-local"
+version = "1.0.0"
+description = "Local filesystem storage backend plugin for Embeddr."
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+display_name = "Embeddr Storage Local"
+logo = "logo.ico"
+tags = ["storage-local"]
+author = "Embeddr Labs"
+license = "Apache-2.0"
+
+[tool.embeddr.registry]
+author_url = "https://embeddr.net"
+homepage_url = "https://embeddr.net"
+repository_url = "https://github.com/embeddr-net/embeddr-plugins"
+banner = "banner.png"
+screenshots = ["shot-1.webp", "shot-2.webp"]

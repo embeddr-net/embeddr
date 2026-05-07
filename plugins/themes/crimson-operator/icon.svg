@@ -1,0 +1,19 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="op-bg" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D1728"/>
+      <stop offset="1" stop-color="#1A2942"/>
+    </linearGradient>
+    <linearGradient id="op-red" x1="22" y1="22" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF6B86"/>
+      <stop offset="1" stop-color="#FF2D52"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="22" fill="url(#op-bg)"/>
+  <rect x="20" y="20" width="88" height="88" rx="16" stroke="url(#op-red)" stroke-width="3"/>
+  <path d="M30 38H62L68 32H98" stroke="#8AA1C3" stroke-opacity="0.8" stroke-width="2"/>
+  <path d="M30 50H54L60 44H86L92 38H98" stroke="#8AA1C3" stroke-opacity="0.6" stroke-width="2"/>
+  <rect x="30" y="64" width="68" height="24" rx="6" fill="#111F34" stroke="#FF4E72" stroke-opacity="0.9"/>
+  <path d="M38 76H56M62 76H70M74 76H90" stroke="#FFD6DF" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="98" cy="34" r="5" fill="#FF2D52"/>
+</svg>

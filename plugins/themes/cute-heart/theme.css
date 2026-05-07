@@ -1,0 +1,50 @@
+.embeddr {
+  --cute-heart-cursor:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g transform='rotate(135 16 16)'><path fill='%23ff7ab6' d='M16 28s-8-5.5-8-12a5 5 0 0 1 8-3.3A5 5 0 0 1 24 16c0 6.5-8 12-8 12z'/><path fill='%23ff4fa3' d='M16 28l-2.2-4.4 2.2 1.2 2.2-1.2z'/></g></svg>")
+      8 8,
+    auto;
+  --radius: 1.25rem;
+}
+
+.embeddr,
+.embeddr * {
+  cursor: var(--cute-heart-cursor);
+}
+
+.embeddr .embeddr-panel-shell {
+  border-radius: calc(var(--radius) + 6px) !important;
+  border: 1px solid color-mix(in oklch, var(--cute-heart) 45%, var(--border));
+  box-shadow:
+    0 8px 20px color-mix(in oklch, var(--cute-heart) 25%, transparent),
+    0 0 0 1px color-mix(in oklch, var(--cute-heart) 30%, transparent);
+}
+
+.embeddr .embeddr-panel-header {
+  background: color-mix(in oklch, var(--card) 72%, var(--cute-heart));
+  border-bottom: 1px solid
+    color-mix(in oklch, var(--cute-heart) 45%, transparent) !important;
+}
+
+.embeddr .embeddr-panel-header-buttons .embeddr-panel-button {
+  border-radius: 999px !important;
+  background: color-mix(in oklch, var(--cute-heart) 40%, var(--card));
+  border: 1px solid color-mix(in oklch, var(--cute-heart) 60%, transparent);
+}
+
+.embeddr .embeddr-panel-header-buttons .embeddr-panel-button:hover {
+  background: color-mix(in oklch, var(--cute-heart) 55%, var(--card));
+}
+
+.embeddr .embeddr-command-bar {
+  border-radius: 999px !important;
+  border: 1px solid color-mix(in oklch, var(--cute-heart) 45%, var(--border));
+  background: color-mix(in oklch, var(--card) 70%, var(--cute-heart));
+}
+
+.embeddr .rounded-sm,
+.embeddr .rounded-md,
+.embeddr .rounded-lg,
+.embeddr .rounded-xl,
+.embeddr .rounded-2xl {
+  border-radius: var(--radius) !important;
+}

@@ -1,0 +1,212 @@
+.embeddr {
+  --ghost-radius: var(--embeddr-panel-radius, 14px);
+  --ghost-line-soft: color-mix(in oklch, var(--ghost-line) 36%, var(--border));
+  --ghost-line-strong: color-mix(
+    in oklch,
+    var(--ghost-line) 60%,
+    var(--border)
+  );
+  --ghost-shell-glow:
+    0 0 0 1px color-mix(in oklch, var(--ghost-line-soft) 52%, transparent),
+    0 20px 56px color-mix(in oklch, var(--ghost-cyan) 14%, black);
+  --ghost-trace: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='84' viewBox='0 0 220 84'><g fill='none' stroke='%2354d6ff' stroke-opacity='0.3' stroke-width='1.2'><path d='M2 40h60l10-10h34l8 8h40l8-8h56'/><path d='M12 16h22M44 16h30M94 16h16M122 16h20M150 16h20M180 16h26'/><circle cx='72' cy='30' r='2.4'/><circle cx='122' cy='38' r='2.2'/><circle cx='170' cy='30' r='2.2'/></g></svg>");
+}
+
+.embeddr .embeddr-panel-shell {
+  border-radius: var(--ghost-radius) !important;
+  border: 1px solid color-mix(in oklch, var(--ghost-line-soft) 62%, transparent) !important;
+  background: color-mix(in oklch, var(--card) 90%, var(--background));
+  box-shadow: var(--ghost-shell-glow);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.embeddr .embeddr-panel-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      55% 45% at 85% 0,
+      color-mix(in oklch, var(--ghost-cyan) 20%, transparent),
+      transparent 74%
+    ),
+    radial-gradient(
+      40% 35% at 10% 100%,
+      color-mix(in oklch, var(--ghost-teal) 18%, transparent),
+      transparent 76%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--card) 92%, var(--background)) 0%,
+      color-mix(in oklch, var(--card) 86%, black) 100%
+    );
+  z-index: 0;
+}
+
+.embeddr .embeddr-panel-shell::after {
+  content: none;
+}
+
+.embeddr .embeddr-panel-header,
+.embeddr .embeddr-panel-body {
+  position: relative;
+  z-index: 1;
+}
+
+.embeddr .embeddr-panel-header {
+  border-bottom: 1px solid
+    color-mix(in oklch, var(--ghost-line-strong) 55%, transparent) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--background) 58%, black) 0%,
+    color-mix(in oklch, var(--card) 88%, black) 100%
+  ) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+
+.embeddr .embeddr-panel-header::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 2px;
+  height: 20px;
+  pointer-events: none;
+  opacity: 0.86;
+  background: left center / 200px 24px repeat-x var(--ghost-trace);
+}
+
+.embeddr .embeddr-panel-header::after {
+  content: none;
+}
+
+.embeddr .embeddr-panel-header .embeddr-panel-button,
+.embeddr .embeddr-panel-header-buttons button,
+.embeddr [data-slot="button"] {
+  border-radius: 0.55rem !important;
+  border: 1px solid
+    color-mix(in oklch, var(--ghost-line-strong) 55%, var(--border)) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--card) 90%, var(--ghost-line-soft)) 0%,
+    color-mix(in oklch, var(--card) 78%, black) 100%
+  ) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, white 10%, transparent);
+}
+
+.embeddr [data-slot="button"][data-variant="default"],
+.embeddr [data-slot="button"]:hover,
+.embeddr .embeddr-panel-header-buttons button:hover {
+  border-color: color-mix(
+    in oklch,
+    var(--ghost-cyan) 68%,
+    transparent
+  ) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--ghost-cyan) 48%, white) 0%,
+    color-mix(in oklch, var(--ghost-teal) 58%, black) 100%
+  ) !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklch, white 20%, transparent),
+    0 0 16px color-mix(in oklch, var(--ghost-cyan) 28%, transparent);
+}
+
+.embeddr [data-slot="tabs-trigger"][data-state="active"],
+.embeddr .embeddr-panel-tab-active {
+  border-color: color-mix(in oklch, var(--ghost-cyan) 64%, var(--border));
+  box-shadow: 0 0 16px color-mix(in oklch, var(--ghost-cyan) 26%, transparent);
+}
+
+.embeddr .embeddr-command-bar {
+  border-color: color-mix(in oklch, var(--ghost-cyan) 34%, var(--border));
+  background: linear-gradient(
+    120deg,
+    color-mix(in oklch, black 72%, var(--background)) 0%,
+    color-mix(in oklch, var(--card) 88%, var(--ghost-teal)) 100%
+  );
+}
+
+.embeddr [data-slot="switch"] {
+  border-radius: 999px !important;
+  border: 1px solid
+    color-mix(in oklch, var(--ghost-line-strong) 62%, var(--border)) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--card) 84%, black) 0%,
+    color-mix(in oklch, var(--card) 74%, black) 100%
+  ) !important;
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklch, var(--ghost-line-soft) 34%, transparent);
+}
+
+.embeddr [data-slot="switch"][data-state="checked"] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--ghost-spark) 64%, white) 0%,
+    color-mix(in oklch, var(--ghost-cyan) 58%, var(--ghost-teal)) 100%
+  ) !important;
+  box-shadow: 0 0 12px color-mix(in oklch, var(--ghost-cyan) 34%, transparent);
+}
+
+.embeddr [data-slot="switch-thumb"] {
+  border-radius: 999px !important;
+  background: color-mix(in oklch, var(--foreground) 92%, white) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--ghost-cyan) 32%, transparent),
+    0 2px 8px color-mix(in oklch, black 35%, transparent);
+}
+
+.embeddr [data-slot="checkbox"] {
+  border-radius: 0.34rem !important;
+  border: 1px solid
+    color-mix(in oklch, var(--ghost-line-strong) 60%, var(--border)) !important;
+  background: color-mix(in oklch, var(--card) 86%, black) !important;
+}
+
+.embeddr [data-slot="checkbox"][data-state="checked"] {
+  background: color-mix(
+    in oklch,
+    var(--ghost-cyan) 66%,
+    var(--ghost-teal)
+  ) !important;
+  border-color: color-mix(
+    in oklch,
+    var(--ghost-spark) 62%,
+    var(--ghost-cyan)
+  ) !important;
+}
+
+.embeddr [data-slot="select-trigger"],
+.embeddr [data-slot="input"],
+.embeddr [data-slot="textarea"] {
+  border-radius: 0.58rem !important;
+  border-color: color-mix(
+    in oklch,
+    var(--ghost-line-strong) 56%,
+    var(--border)
+  ) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--card) 92%, var(--background)) 0%,
+    color-mix(in oklch, var(--card) 84%, black) 100%
+  ) !important;
+}
+
+.embeddr [data-slot="select-trigger"]:focus-visible,
+.embeddr [data-slot="input"]:focus-visible,
+.embeddr [data-slot="textarea"]:focus-visible {
+  border-color: color-mix(
+    in oklch,
+    var(--ghost-cyan) 64%,
+    var(--border)
+  ) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--ghost-cyan) 42%, transparent),
+    0 0 16px color-mix(in oklch, var(--ghost-cyan) 26%, transparent) !important;
+}

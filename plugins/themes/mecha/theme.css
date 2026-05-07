@@ -1,0 +1,479 @@
+.embeddr {
+  --mecha-cut: 14px;
+  --mecha-cut-sm: 10px;
+  --mecha-line-soft: color-mix(in oklch, var(--mecha-line) 46%, var(--border));
+  --mecha-line-strong: color-mix(
+    in oklch,
+    var(--mecha-line) 66%,
+    var(--border)
+  );
+  --mecha-line-subtle: color-mix(in oklch, var(--mecha-line) 24%, transparent);
+  --mecha-border: 1px solid
+    color-mix(in oklch, var(--mecha-accent) 60%, var(--border));
+  --mecha-pop-shadow:
+    inset 0 0 0 1px color-mix(in oklch, var(--mecha-line-soft) 72%, transparent),
+    0 1px 0 color-mix(in oklch, var(--mecha-accent) 18%, transparent);
+}
+
+.dark .embeddr,
+[data-theme="dark"] .embeddr {
+  --mecha-line-soft: color-mix(in oklch, var(--border) 92%, black);
+  --mecha-line-strong: color-mix(
+    in oklch,
+    var(--border) 78%,
+    var(--foreground)
+  );
+  --mecha-line-subtle: color-mix(in oklch, var(--border) 52%, transparent);
+}
+
+.embeddr .embeddr-panel-shell {
+  border-radius: 0 !important;
+  border: 1px solid transparent !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  outline: none;
+  box-sizing: border-box;
+  background: transparent;
+  isolation: isolate;
+}
+
+.embeddr .embeddr-panel-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid
+    color-mix(in oklch, var(--mecha-line-strong) 68%, transparent);
+  clip-path: polygon(
+    calc(var(--mecha-cut) + 3px) 0%,
+    100% 0%,
+    100% calc(100% - var(--mecha-cut) - 3px),
+    calc(100% - var(--mecha-cut) - 3px) 100%,
+    0% 100%,
+    0% calc(var(--mecha-cut) + 3px)
+  );
+  opacity: 0.82;
+  z-index: 2;
+}
+
+.embeddr .embeddr-panel-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--card) 90%, var(--mecha-line)) 0%,
+    color-mix(in oklch, var(--card) 96%, var(--mecha-line)) 100%
+  );
+  clip-path: polygon(
+    var(--mecha-cut) 0%,
+    100% 0%,
+    100% calc(100% - var(--mecha-cut)),
+    calc(100% - var(--mecha-cut)) 100%,
+    0% 100%,
+    0% var(--mecha-cut)
+  );
+  z-index: 0;
+}
+
+.embeddr .embeddr-panel-header,
+.embeddr .embeddr-panel-body {
+  position: relative;
+  z-index: 1;
+}
+
+.embeddr .embeddr-panel-hidden-title-handle {
+  z-index: 3;
+}
+
+.embeddr .embeddr-panel-header {
+  background: transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  position: relative;
+}
+
+.embeddr .embeddr-panel-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.embeddr .embeddr-panel-header::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  width: 44px;
+  height: 18px;
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in oklch, var(--mecha-line) 55%, transparent) 0,
+    color-mix(in oklch, var(--mecha-line) 55%, transparent) 4px,
+    transparent 4px,
+    transparent 12px
+  );
+  opacity: 0.62;
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    opacity 160ms ease,
+    filter 160ms ease,
+    background 160ms ease;
+}
+
+.embeddr .embeddr-panel-shell:hover .embeddr-panel-header::before {
+  opacity: 0.78;
+  filter: drop-shadow(
+    0 0 2px color-mix(in oklch, var(--mecha-accent) 20%, transparent)
+  );
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in oklch, var(--mecha-accent) 48%, transparent) 0,
+    color-mix(in oklch, var(--mecha-accent) 48%, transparent) 4px,
+    transparent 4px,
+    transparent 12px
+  );
+}
+
+.embeddr
+  .embeddr-panel-shell:is(
+    :focus-within,
+    .embeddr-panel-active,
+    [data-panel-active="true"],
+    .embeddr-panel-interacting,
+    [data-panel-interacting="true"]
+  )
+  .embeddr-panel-header::before {
+  opacity: 0.98;
+  filter: drop-shadow(
+    0 0 4px color-mix(in oklch, var(--mecha-accent) 45%, transparent)
+  );
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in oklch, var(--mecha-accent) 72%, transparent) 0,
+    color-mix(in oklch, var(--mecha-accent) 72%, transparent) 4px,
+    transparent 4px,
+    transparent 12px
+  );
+}
+
+.embeddr .embeddr-panel-body {
+  background: transparent;
+}
+
+.embeddr .embeddr-panel-header-buttons button {
+  border-radius: 0 !important;
+  border: 1px solid
+    color-mix(in oklch, var(--mecha-accent) 38%, var(--mecha-line-soft));
+  background: color-mix(in oklch, var(--mecha-accent) 25%, var(--card));
+  color: color-mix(in oklch, var(--foreground) 92%, black);
+}
+
+.embeddr .embeddr-panel-header .embeddr-panel-button {
+  border-radius: 0 !important;
+  border: 1px solid
+    color-mix(in oklch, var(--mecha-accent) 38%, var(--mecha-line-soft)) !important;
+  background: color-mix(
+    in oklch,
+    var(--mecha-accent) 25%,
+    var(--card)
+  ) !important;
+  color: color-mix(in oklch, var(--foreground) 92%, black) !important;
+}
+
+.embeddr .embeddr-panel-header .embeddr-panel-button:hover {
+  background: color-mix(
+    in oklch,
+    var(--mecha-accent) 35%,
+    var(--card)
+  ) !important;
+  border-color: color-mix(
+    in oklch,
+    var(--mecha-accent) 70%,
+    transparent
+  ) !important;
+}
+
+.embeddr .embeddr-panel-header .embeddr-panel-button:active {
+  background: color-mix(
+    in oklch,
+    var(--mecha-accent) 45%,
+    var(--card)
+  ) !important;
+}
+
+.embeddr .embeddr-panel-header-buttons button:hover {
+  background: color-mix(in oklch, var(--mecha-accent) 35%, var(--card));
+  border-color: color-mix(in oklch, var(--mecha-accent) 70%, transparent);
+}
+
+.embeddr .embeddr-panel-header-buttons button:active {
+  background: color-mix(in oklch, var(--mecha-accent) 45%, var(--card));
+}
+
+.embeddr [data-slot="button"] {
+  border-radius: 0 !important;
+  border-color: var(--mecha-line-strong);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--card) 90%, var(--mecha-line)) 0%,
+    color-mix(in oklch, var(--card) 95%, var(--mecha-line)) 100%
+  );
+  box-shadow: var(--mecha-pop-shadow);
+}
+
+.embeddr [data-slot="button"][data-variant="default"] {
+  border-color: color-mix(in oklch, var(--mecha-accent) 65%, var(--mecha-line));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--primary) 92%, white) 0%,
+    color-mix(in oklch, var(--primary) 78%, black) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklch, white 28%, transparent),
+    0 1px 0 color-mix(in oklch, var(--mecha-accent) 35%, transparent);
+}
+
+.embeddr [data-slot="button"]:hover {
+  border-color: color-mix(in oklch, var(--mecha-accent) 78%, var(--mecha-line));
+  transform: translateY(-1px);
+}
+
+.embeddr [data-slot="button"]:focus-visible,
+.embeddr [data-slot="input"]:focus-visible,
+.embeddr [data-slot="textarea"]:focus-visible,
+.embeddr [data-slot="select-trigger"]:focus-visible,
+.embeddr [data-slot="tabs-trigger"]:focus-visible,
+.embeddr [data-slot="accordion-trigger"]:focus-visible,
+.embeddr [data-slot="scroll-area-viewport"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-color: color-mix(
+    in oklch,
+    var(--mecha-accent) 68%,
+    var(--mecha-line-strong)
+  );
+}
+
+.embeddr [data-slot="button"]:active {
+  transform: translateY(0);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklch, var(--mecha-line-strong) 80%, transparent);
+}
+
+.embeddr [data-slot="input"],
+.embeddr [data-slot="select-trigger"],
+.embeddr [data-slot="tabs-trigger"],
+.embeddr [data-slot="badge"] {
+  border-radius: 0 !important;
+  border-color: var(--mecha-line-soft);
+  box-shadow: inset 0 0 0 1px var(--mecha-line-subtle);
+}
+
+.embeddr [data-slot="input"],
+.embeddr [data-slot="select-trigger"] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--card) 88%, black) 0%,
+    color-mix(in oklch, var(--card) 97%, var(--mecha-line)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, black 18%, transparent),
+    inset 0 0 0 1px var(--mecha-line-subtle);
+}
+
+.embeddr [data-slot="tabs-trigger"][data-state="active"] {
+  border-color: color-mix(in oklch, var(--mecha-accent) 72%, var(--mecha-line));
+  box-shadow:
+    inset 0 -2px 0 color-mix(in oklch, var(--mecha-accent) 70%, transparent),
+    inset 0 0 0 1px var(--mecha-line-subtle);
+}
+
+.embeddr [data-slot="accordion-item"] {
+  border: 1px solid var(--mecha-line-soft);
+  background: color-mix(in oklch, var(--card) 95%, var(--mecha-line));
+}
+
+.embeddr [data-slot="accordion-trigger"] {
+  border-radius: 0 !important;
+  border: 1px solid var(--mecha-line-soft);
+  border-left: 3px solid
+    color-mix(in oklch, var(--mecha-accent) 55%, transparent);
+  padding: 0.6rem 0.85rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--card) 90%, var(--mecha-line)) 0%,
+    color-mix(in oklch, var(--card) 96%, var(--mecha-line)) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--mecha-line-subtle),
+    0 1px 0 color-mix(in oklch, var(--mecha-accent) 15%, transparent);
+}
+
+.embeddr [data-slot="accordion-trigger"] svg {
+  color: color-mix(in oklch, var(--mecha-line-strong) 80%, var(--foreground));
+}
+
+.embeddr [data-slot="accordion-trigger"]:hover {
+  border-color: var(--mecha-line-strong);
+  border-left-color: color-mix(in oklch, var(--mecha-accent) 78%, transparent);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.embeddr [data-slot="accordion-trigger"][data-state="open"] {
+  border-color: color-mix(
+    in oklch,
+    var(--mecha-accent) 55%,
+    var(--mecha-line-soft)
+  );
+  box-shadow:
+    inset 0 -2px 0 color-mix(in oklch, var(--mecha-accent) 45%, transparent),
+    inset 0 0 0 1px var(--mecha-line-subtle);
+}
+
+.embeddr [data-slot="accordion-content"] > div {
+  border-top: 1px solid var(--mecha-line-subtle);
+  background: color-mix(in oklch, var(--card) 97%, var(--mecha-line));
+  padding-top: 0.75rem;
+  padding-right: 0.85rem;
+  padding-left: 0.85rem;
+}
+
+.embeddr .embeddr-command-bar {
+  border-radius: 0 !important;
+  border: 1px solid var(--mecha-line-soft);
+}
+
+.embeddr #embeddrImages,
+.embeddr .embeddrImages {
+  border-radius: 0;
+  border: none;
+  outline: var(--mecha-border);
+  outline-offset: 0;
+  box-sizing: border-box;
+  clip-path: polygon(
+    var(--mecha-cut) 0%,
+    100% 0%,
+    100% calc(100% - var(--mecha-cut)),
+    calc(100% - var(--mecha-cut)) 100%,
+    0% 100%,
+    0% var(--mecha-cut)
+  );
+  background: color-mix(in oklch, var(--card) 92%, var(--mecha-line));
+}
+
+.embeddr #embeddrImages::before,
+.embeddr .embeddrImages::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid color-mix(in oklch, var(--mecha-line-soft) 82%, transparent);
+  clip-path: polygon(
+    calc(var(--mecha-cut) + 3px) 0%,
+    100% 0%,
+    100% calc(100% - var(--mecha-cut) - 3px),
+    calc(100% - var(--mecha-cut) - 3px) 100%,
+    0% 100%,
+    0% calc(var(--mecha-cut) + 3px)
+  );
+  opacity: 0.6;
+}
+
+.embeddr [data-slot="card"] {
+  position: relative;
+  border-radius: 0 !important;
+  border: 1px solid var(--mecha-line-soft) !important;
+  outline: none;
+  box-sizing: border-box;
+  background: color-mix(in oklch, var(--card) 92%, var(--mecha-line));
+  overflow: visible;
+}
+
+.embeddr [data-slot="card"]:hover {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklch, var(--mecha-line) 90%, transparent),
+    0 0 0 1px color-mix(in oklch, var(--mecha-accent) 45%, transparent),
+    0 2px 0 color-mix(in oklch, var(--mecha-accent) 20%, transparent);
+}
+
+.embeddr [data-slot="card"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid
+    color-mix(in oklch, var(--mecha-line-strong) 78%, transparent);
+  opacity: 0.7;
+}
+
+.embeddr [data-slot="card"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+        135deg,
+        transparent 46%,
+        color-mix(in oklch, var(--mecha-accent) 42%, transparent) 49%,
+        color-mix(in oklch, var(--mecha-accent) 42%, transparent) 51%,
+        transparent 56%
+      )
+      top left / calc(var(--mecha-cut-sm) - 2px) calc(var(--mecha-cut-sm) - 2px)
+      no-repeat,
+    linear-gradient(
+        315deg,
+        transparent 44%,
+        color-mix(in oklch, var(--mecha-line) 78%, transparent) 47%,
+        color-mix(in oklch, var(--mecha-line) 78%, transparent) 53%,
+        transparent 56%
+      )
+      bottom right / var(--mecha-cut-sm) var(--mecha-cut-sm) no-repeat,
+    linear-gradient(
+        to right,
+        color-mix(in oklch, var(--mecha-accent) 28%, transparent),
+        transparent
+      )
+      top 0 left 0 / calc(var(--mecha-cut-sm) + 12px) 1px no-repeat,
+    linear-gradient(
+        to left,
+        color-mix(in oklch, var(--mecha-accent) 35%, transparent),
+        transparent
+      )
+      bottom 0 right 0 / calc(var(--mecha-cut-sm) + 12px) 1px no-repeat;
+  opacity: 0.65;
+}
+
+.embeddr .embeddr-panel-resize-handle {
+  opacity: 0.7;
+  background: transparent;
+  z-index: 4;
+}
+
+.embeddr .embeddr-panel-resize-handle > div {
+  border-right: 2px solid
+    color-mix(in oklch, var(--mecha-accent) 85%, transparent);
+  border-bottom: 2px solid
+    color-mix(in oklch, var(--mecha-accent) 85%, transparent);
+}
+
+.embeddr .embeddr-panel-resize-handle::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--card) 88%, var(--mecha-line)) 0%,
+    color-mix(in oklch, var(--card) 96%, var(--mecha-line)) 100%
+  );
+  clip-path: polygon(45% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 45%);
+  border: 1px solid
+    color-mix(in oklch, var(--mecha-line-strong) 68%, transparent);
+  opacity: 0.9;
+  z-index: -1;
+}

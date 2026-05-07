@@ -1,0 +1,14 @@
+[project]
+name = "embeddr-embeddings"
+version = "1.0.0"
+description = "Embedding generation, storage, and similarity search for artifacts."
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+display_name = "Embeddr Embeddings"
+tags = ["embeddings", "vector", "search"]
+author = "Embeddr Labs"
+license = "Apache-2.0"
+
+# NOTE: this plugin still subclasses embeddr_core.EmbeddrPlugin (legacy SDK).
+# Petal introspection will be empty until plugin.py is ported to embeddr_petal.Plugin.

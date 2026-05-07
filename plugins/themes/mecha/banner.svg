@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" fill="none">
+  <rect width="1200" height="400" fill="#0f0f10"/>
+  <path d="M80 60h520l40 40v180l-40 40H80z" stroke="#FF8A00" stroke-width="4" fill="none"/>
+  <path d="M120 120h240" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M120 170h320" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M120 220h200" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="760" y="210" fill="#FF8A00" font-size="48" font-family="Arial" letter-spacing="6">MECHA</text>
+</svg>

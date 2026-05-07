@@ -36,3 +36,6 @@ apps/*/pnpm-lock.yaml
 apps/*/uv.lock
 packages/*/pnpm-lock.yaml
 packages/*/uv.lock
+
+# Petal build output
+plugins-dist/

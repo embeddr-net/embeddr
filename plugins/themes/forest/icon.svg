@@ -1,0 +1,11 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="forest-icon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14532D" />
+      <stop offset="100%" stop-color="#0B3D20" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="url(#forest-icon)" />
+  <path d="M64 30L86 74H42L64 30Z" fill="#A7F3D0" fill-opacity="0.7" />
+  <rect x="58" y="74" width="12" height="20" fill="#064E3B" />
+</svg>

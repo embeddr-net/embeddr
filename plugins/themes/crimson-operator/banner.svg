@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" fill="none">
+  <defs>
+    <linearGradient id="op-banner-bg" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C1627"/>
+      <stop offset="1" stop-color="#14253C"/>
+    </linearGradient>
+    <radialGradient id="op-red-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 36) rotate(137) scale(420 220)">
+      <stop stop-color="#FF3B62" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FF3B62" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#op-banner-bg)"/>
+  <rect width="1200" height="400" fill="url(#op-red-glow)"/>
+  <g opacity="0.46" stroke="#7A91B2" stroke-width="2">
+    <path d="M70 92H330L356 66H468L490 88H690"/>
+    <path d="M70 132H290L316 108H418L444 132H690"/>
+    <path d="M70 172H250L278 146H376L402 172H690"/>
+  </g>
+  <rect x="72" y="220" width="620" height="120" rx="18" fill="#101D31" stroke="#FF4D73" stroke-opacity="0.8" stroke-width="3"/>
+  <g stroke="#8FA8C9" stroke-opacity="0.6" stroke-width="2">
+    <path d="M104 258H282M308 258H350M370 258H438M462 258H620"/>
+    <path d="M104 286H222M248 286H390M420 286H520M544 286H620"/>
+  </g>
+  <circle cx="662" cy="238" r="10" fill="#FF2D52"/>
+  <text x="760" y="238" fill="#FF6B86" font-size="46" font-family="Arial" letter-spacing="5">CRIMSON OPERATOR</text>
+  <text x="760" y="284" fill="#9FB3CE" font-size="18" font-family="Arial" letter-spacing="3">DIAGNOSTIC COMMAND DECK</text>
+</svg>

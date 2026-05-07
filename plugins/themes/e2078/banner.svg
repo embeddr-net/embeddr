@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" fill="none">
+  <defs>
+    <linearGradient id="e-banner-bg" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C1017"/>
+      <stop offset="1" stop-color="#171D29"/>
+    </linearGradient>
+    <radialGradient id="e-yellow-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 20) rotate(140) scale(460 220)">
+      <stop stop-color="#FFE25A" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFE25A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#e-banner-bg)"/>
+  <rect width="1200" height="400" fill="url(#e-yellow-glow)"/>
+
+  <g opacity="0.58">
+    <path d="M40 120L74 54H116L82 120H40Z" fill="#FFE25A" fill-opacity="0.64"/>
+    <path d="M120 120L154 54H196L162 120H120Z" fill="#FFE25A" fill-opacity="0.64"/>
+    <path d="M200 120L234 54H276L242 120H200Z" fill="#FFE25A" fill-opacity="0.64"/>
+    <path d="M280 120L314 54H356L322 120H280Z" fill="#FFE25A" fill-opacity="0.64"/>
+    <path d="M360 120L394 54H436L402 120H360Z" fill="#FFE25A" fill-opacity="0.64"/>
+    <path d="M440 120L474 54H516L482 120H440Z" fill="#FFE25A" fill-opacity="0.64"/>
+  </g>
+
+  <rect x="70" y="220" width="620" height="122" rx="14" fill="#131925" stroke="#FFE25A" stroke-opacity="0.82" stroke-width="3"/>
+  <rect x="84" y="234" width="592" height="96" rx="10" fill="none" stroke="#A6AFBB" stroke-opacity="0.55"/>
+
+  <g stroke="#97A0AD" stroke-opacity="0.62" stroke-width="2">
+    <path d="M104 262H284M310 262H372M398 262H516M542 262H622"/>
+    <path d="M104 294H218M244 294H350M376 294H472M498 294H622"/>
+  </g>
+
+  <text x="760" y="238" fill="#FFE66A" font-size="48" font-family="Arial" letter-spacing="6">E2078</text>
+  <text x="760" y="286" fill="#AEB6C2" font-size="18" font-family="Arial" letter-spacing="3">NEON NOIR INTERFACE</text>
+</svg>

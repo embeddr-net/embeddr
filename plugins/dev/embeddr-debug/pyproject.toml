@@ -1,0 +1,15 @@
+[project]
+name = "embeddr-debug"
+version = "1.0.0"
+description = "Debug and monitoring panel — executions, routes, clients, system health"
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+logo = "logo.ico"
+display_name = "Debug Panel"
+tags = ["debug", "admin", "monitoring"]
+author = "Embeddr Labs"
+license = "Apache-2.0"
+
+[tool.embeddr.frontend]
+entry = "ui/index.tsx"

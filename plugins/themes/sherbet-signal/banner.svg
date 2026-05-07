@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" fill="none">
+  <defs>
+    <linearGradient id="ss-banner-bg" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101A35"/>
+      <stop offset="0.5" stop-color="#1A2A56"/>
+      <stop offset="1" stop-color="#251B52"/>
+    </linearGradient>
+    <radialGradient id="ss-blue-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(160 20) rotate(35) scale(520 240)">
+      <stop stop-color="#56C9FF" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#56C9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ss-pink-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1040 20) rotate(145) scale(480 230)">
+      <stop stop-color="#FF6ADF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#FF6ADF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#ss-banner-bg)"/>
+  <rect width="1200" height="400" fill="url(#ss-blue-glow)"/>
+  <rect width="1200" height="400" fill="url(#ss-pink-glow)"/>
+
+  <g opacity="0.42" stroke="#77D9FF" stroke-width="2">
+    <path d="M60 96H216L244 68H334L362 96H534L560 70H710"/>
+    <path d="M60 136H180L208 110H288L316 136H486L512 112H710"/>
+    <path d="M60 176H148L176 150H252L280 176H456L484 152H710"/>
+  </g>
+
+  <g opacity="0.34" stroke="#FF8FEA" stroke-width="2">
+    <path d="M0 300C120 238 220 256 360 228C488 202 604 142 760 146C904 150 1038 216 1200 180"/>
+    <path d="M0 340C144 278 248 300 396 270C536 242 640 186 788 190C930 194 1048 254 1200 226"/>
+  </g>
+
+  <rect x="70" y="220" width="620" height="124" rx="20" fill="#132246" stroke="#56C9FF" stroke-opacity="0.75" stroke-width="3"/>
+  <rect x="84" y="234" width="592" height="96" rx="14" fill="none" stroke="#FF6ADF" stroke-opacity="0.5"/>
+
+  <g stroke="#9DE7FF" stroke-opacity="0.7" stroke-width="2">
+    <path d="M104 262H280M306 262H372M398 262H516M542 262H622"/>
+    <path d="M104 294H218M244 294H344M370 294H470M496 294H622"/>
+  </g>
+
+  <text x="760" y="238" fill="#8EDFFF" font-size="44" font-family="Arial" letter-spacing="4">SHERBET SIGNAL</text>
+  <text x="760" y="284" fill="#FF9AE9" font-size="18" font-family="Arial" letter-spacing="3">SURREAL CYBERPOP DREAMSCAPE</text>
+</svg>

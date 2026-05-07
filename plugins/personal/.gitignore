@@ -1,0 +1,5 @@
+# This directory is a workspace for personal / in-development / community plugins.
+# Everything inside is ignored — except this file and the README.
+*
+!.gitignore
+!README.md

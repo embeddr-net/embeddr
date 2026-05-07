@@ -1,0 +1,39 @@
+:root {
+  --embeddr-hacker-glow: 0 0 22px oklch(0.88 0.23 145 / 35%);
+}
+
+.embeddr .embeddr-panel-shell {
+  border-color: oklch(0.5 0.2 145 / 55%);
+  box-shadow: var(--embeddr-hacker-glow);
+}
+
+.embeddr .embeddr-panel-header,
+.embeddr .embeddr-draggable-panel > div:first-child {
+  background: linear-gradient(
+    120deg,
+    oklch(0.12 0.03 150 / 90%),
+    oklch(0.2 0.05 150 / 90%)
+  ) !important;
+  border-color: oklch(0.6 0.2 145 / 45%) !important;
+}
+
+.embeddr .embeddr-panel-tab-active {
+  box-shadow: 0 0 16px oklch(0.88 0.23 145 / 45%);
+}
+
+.embeddr .embeddr-command-bar {
+  background: linear-gradient(
+    120deg,
+    oklch(0.08 0.02 150 / 95%),
+    oklch(0.16 0.04 150 / 95%)
+  );
+  border-color: oklch(0.55 0.2 145 / 45%);
+}
+
+.embeddr .embeddr-command-bar-divider {
+  background-color: oklch(0.88 0.23 145 / 35%);
+}
+
+.embeddr .embeddr-command-bar-profile-button {
+  box-shadow: 0 0 12px oklch(0.88 0.23 145 / 35%);
+}

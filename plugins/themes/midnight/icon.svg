@@ -1,0 +1,10 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="midnight-icon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#312E81" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="url(#midnight-icon)" />
+  <path d="M76 40C62 44 54 58 58 72C62 86 78 94 92 88C82 92 68 82 64 68C60 54 66 44 76 40Z" fill="#E0E7FF" fill-opacity="0.85" />
+</svg>

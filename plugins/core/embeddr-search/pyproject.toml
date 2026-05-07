@@ -1,0 +1,14 @@
+[project]
+name = "embeddr-search"
+version = "1.0.0"
+description = "Full-text and semantic search across artifacts."
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+display_name = "Embeddr Search"
+tags = ["search", "retrieval", "query"]
+author = "Embeddr Labs"
+license = "Apache-2.0"
+
+# NOTE: this plugin still subclasses embeddr_core.EmbeddrPlugin (legacy SDK).
+# Petal introspection will be empty until plugin.py is ported to embeddr_petal.Plugin.

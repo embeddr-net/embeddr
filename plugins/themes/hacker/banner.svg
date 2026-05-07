@@ -1,0 +1,11 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hacker-banner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050806" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" fill="url(#hacker-banner)" />
+  <path d="M0 210C260 160 520 180 760 150C980 130 1100 110 1200 80" stroke="#B8F76B" stroke-opacity="0.5" stroke-width="6" />
+  <path d="M0 250C240 210 520 210 760 190C980 170 1100 150 1200 120" stroke="#22C55E" stroke-opacity="0.35" stroke-width="8" />
+</svg>

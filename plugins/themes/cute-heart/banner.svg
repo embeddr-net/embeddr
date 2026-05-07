@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3f8" />
+      <stop offset="1" stop-color="#ffd1e8" />
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9dd7" />
+      <stop offset="1" stop-color="#ff4fa3" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="48" fill="url(#bg)" />
+  <path
+    fill="url(#heart)"
+    d="M600 230s-140-88-140-188c0-45 36-81 81-81 25 0 50 12 65 31 15-19 40-31 65-31 45 0 81 36 81 81 0 100-140 188-140 188z"
+  />
+  <text x="70" y="90" font-family="Inter, sans-serif" font-size="42" fill="#b33b74">Cute Hearts</text>
+  <text x="70" y="140" font-family="Inter, sans-serif" font-size="22" fill="#b33b74">Pink glow, heart cursor, and sweet UI accents.</text>
+</svg>

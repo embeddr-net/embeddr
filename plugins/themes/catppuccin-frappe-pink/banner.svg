@@ -1,0 +1,10 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="frappe-banner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#232634" />
+      <stop offset="100%" stop-color="#F4B8E4" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" fill="url(#frappe-banner)" />
+  <path d="M0 240C200 200 500 210 760 190C980 175 1100 150 1200 120" stroke="#F2D5CF" stroke-opacity="0.35" stroke-width="10" />
+</svg>

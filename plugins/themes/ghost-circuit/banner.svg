@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" fill="none">
+  <defs>
+    <linearGradient id="ghost-banner-bg" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C1422"/>
+      <stop offset="1" stop-color="#132338"/>
+    </linearGradient>
+    <radialGradient id="ghost-cyan-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(210 20) rotate(38) scale(500 250)">
+      <stop stop-color="#5AD8FF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#5AD8FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#ghost-banner-bg)"/>
+  <rect width="1200" height="400" fill="url(#ghost-cyan-glow)"/>
+  <g opacity="0.48" stroke="#78A7CA" stroke-width="2">
+    <path d="M64 90H244L272 62H380L404 86H560L586 60H760"/>
+    <path d="M64 132H212L240 106H332L356 132H510L534 108H760"/>
+    <path d="M64 174H170L198 146H286L310 174H462L488 148H760"/>
+  </g>
+  <g opacity="0.8" fill="#9CE7FF">
+    <circle cx="272" cy="62" r="6"/>
+    <circle cx="586" cy="60" r="6"/>
+    <circle cx="240" cy="106" r="5"/>
+    <circle cx="534" cy="108" r="5"/>
+  </g>
+  <rect x="70" y="220" width="620" height="122" rx="18" fill="#0F1C2E" stroke="#54D6FF" stroke-opacity="0.72" stroke-width="3"/>
+  <g stroke="#8FC2DE" stroke-opacity="0.65" stroke-width="2">
+    <path d="M104 262H280M306 262H376M400 262H512M538 262H622"/>
+    <path d="M104 294H206M232 294H344M368 294H468M492 294H622"/>
+  </g>
+  <text x="760" y="238" fill="#7DE3FF" font-size="46" font-family="Arial" letter-spacing="5">GHOST CIRCUIT</text>
+  <text x="760" y="284" fill="#A9BED8" font-size="18" font-family="Arial" letter-spacing="3">PLASMA TRACE INTERFACE</text>
+</svg>

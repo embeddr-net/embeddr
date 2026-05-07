@@ -1,0 +1,24 @@
+# Petal plugin workspace — defines which plugins to build and where output goes.
+#
+# Build all plugins:  embeddr-petal build
+# Build one plugin:   embeddr-petal build --filter embeddr-llm
+
+[workspace]
+name = "embeddr-official-petal-plugins"
+output = "plugins-dist"
+
+[[plugin_dirs]]
+path = "plugins/apps"
+
+[[plugin_dirs]]
+path = "plugins/core"
+
+[[plugin_dirs]]
+path = "plugins/dev"
+
+[[plugin_dirs]]
+path = "plugins/effects"
+
+# Personal / community plugin workspace — contents gitignored, scanned by Petal.
+[[plugin_dirs]]
+path = "plugins/personal"

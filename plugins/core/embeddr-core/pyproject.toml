@@ -1,0 +1,15 @@
+[project]
+name = "embeddr-core"
+version = "1.0.0"
+description = "Core panels — artifact browser, detail viewer, media frame, system dashboard"
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+logo = "logo.ico"
+display_name = "Embeddr Core"
+tags = ["core", "panels", "browser", "explorer"]
+author = "Embeddr Labs"
+license = "Apache-2.0"
+
+[tool.embeddr.frontend]
+entry = "ui/index.tsx"

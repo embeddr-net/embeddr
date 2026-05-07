@@ -1,0 +1,19 @@
+[project]
+name = "embeddr-comfyui"
+version = "1.0.0"
+description = "ComfyUI integration and workflows."
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+type = "app"
+display_name = "Embeddr ComfyUI"
+logo = "logo.ico"
+tags = ["comfyui", "workflows", "generation"]
+author = "Embeddr Labs"
+license = "Apache-2.0"
+
+[tool.embeddr.frontend]
+entry = "ui/index.ts"
+
+[tool.embeddr.frontend.define]
+__EMBEDDR_PLUGIN_VERSION__ = '"1.0.0"'

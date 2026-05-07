@@ -1,0 +1,14 @@
+[project]
+name = "embeddr-devtools"
+version = "1.0.0"
+description = "Developer tools — upload tester, artifact creator, execution runner, API explorer"
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+display_name = "Dev Tools"
+tags = ["dev", "debug", "tools"]
+author = "Embeddr Labs"
+license = "Apache-2.0"
+
+[tool.embeddr.frontend]
+entry = "ui/index.tsx"

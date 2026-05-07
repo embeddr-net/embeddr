@@ -1,0 +1,232 @@
+.embeddr {
+  --royal-radius: var(--embeddr-panel-radius, 16px);
+  --royal-marble-pattern: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='240' viewBox='0 0 360 240'><g fill='none' stroke='%23bcc5d1' stroke-opacity='0.25' stroke-width='1.2'><path d='M-20 40C40 30 70 50 120 44C170 38 210 14 280 18C326 21 360 33 390 28'/><path d='M-18 104C26 86 88 116 142 102C198 88 250 58 324 62C350 64 372 72 392 66'/><path d='M-12 170C56 154 92 176 156 166C214 157 246 126 306 130C346 133 370 146 390 140'/></g></svg>");
+  --royal-filigree: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='64' viewBox='0 0 220 64'><g fill='none' stroke='%23c9a34c' stroke-opacity='0.34' stroke-width='1.4'><path d='M6 32h34l10-10h18l10 10h64l10-10h18l10 10h34'/><path d='M12 14h12M38 14h14M74 14h12M98 14h12M130 14h14M164 14h14M194 14h12'/><circle cx='110' cy='32' r='5.5'/></g></svg>");
+  --royal-panel-shadow:
+    0 14px 44px color-mix(in oklch, var(--royal-gold) 14%, transparent),
+    0 0 0 1px color-mix(in oklch, var(--royal-gold) 24%, var(--border));
+}
+
+.embeddr .embeddr-panel-shell {
+  border-radius: var(--royal-radius) !important;
+  border: 1px solid color-mix(in oklch, var(--royal-gold) 28%, var(--border)) !important;
+  background: color-mix(in oklch, var(--card) 96%, white);
+  box-shadow: var(--royal-panel-shadow);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.embeddr .embeddr-panel-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      85% 62% at 100% 0,
+      color-mix(in oklch, var(--royal-gold-soft) 22%, transparent),
+      transparent 76%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--card) 92%, white) 0%,
+      color-mix(in oklch, var(--card) 88%, var(--muted)) 100%
+    ),
+    center / 420px 260px repeat var(--royal-marble-pattern);
+  z-index: 0;
+}
+
+.embeddr .embeddr-panel-shell::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: calc(var(--royal-radius) - 8px);
+  pointer-events: none;
+  border: 1px solid color-mix(in oklch, var(--royal-gold) 24%, transparent);
+  opacity: 0.68;
+  z-index: 0;
+}
+
+.embeddr .embeddr-panel-header,
+.embeddr .embeddr-panel-body {
+  position: relative;
+  z-index: 1;
+}
+
+.embeddr .embeddr-panel-header {
+  border-bottom: 1px solid
+    color-mix(in oklch, var(--royal-gold) 36%, transparent) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--card) 90%, white) 0%,
+    color-mix(in oklch, var(--card) 82%, var(--muted)) 100%
+  ) !important;
+  letter-spacing: 0.05em;
+  font-weight: 650;
+}
+
+.embeddr .embeddr-panel-header::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 3px;
+  height: 18px;
+  pointer-events: none;
+  opacity: 0.72;
+  background: center / 180px 22px repeat-x var(--royal-filigree);
+}
+
+.embeddr .embeddr-panel-header::after {
+  content: none;
+}
+
+.embeddr .embeddr-panel-header .embeddr-panel-button,
+.embeddr .embeddr-panel-header-buttons button,
+.embeddr [data-slot="button"] {
+  border-radius: 0.62rem !important;
+  border: 1px solid color-mix(in oklch, var(--royal-gold) 45%, var(--border)) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, white 70%, var(--card)) 0%,
+    color-mix(in oklch, var(--card) 92%, var(--muted)) 100%
+  ) !important;
+  color: color-mix(
+    in oklch,
+    var(--royal-ink) 82%,
+    var(--foreground)
+  ) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, white 20%, transparent);
+}
+
+.embeddr [data-slot="button"][data-variant="default"],
+.embeddr [data-slot="button"]:hover,
+.embeddr .embeddr-panel-header-buttons button:hover {
+  border-color: color-mix(
+    in oklch,
+    var(--royal-gold) 66%,
+    var(--border)
+  ) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--royal-gold-soft) 50%, white) 0%,
+    color-mix(in oklch, var(--royal-gold) 36%, var(--card)) 100%
+  ) !important;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklch, white 28%, transparent),
+    0 0 14px color-mix(in oklch, var(--royal-gold) 22%, transparent);
+}
+
+.embeddr [data-slot="tabs-trigger"][data-state="active"],
+.embeddr .embeddr-panel-tab-active {
+  border-color: color-mix(in oklch, var(--royal-gold) 58%, var(--border));
+  box-shadow: 0 0 14px color-mix(in oklch, var(--royal-gold) 24%, transparent);
+}
+
+.embeddr [data-slot="switch"] {
+  border-radius: 999px !important;
+  border: 1px solid color-mix(in oklch, var(--royal-gold) 45%, var(--border)) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--card) 88%, white) 0%,
+    color-mix(in oklch, var(--card) 74%, var(--muted)) 100%
+  ) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, white 20%, transparent);
+}
+
+.embeddr [data-slot="switch"][data-state="checked"] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--royal-gold-soft) 74%, white) 0%,
+    color-mix(in oklch, var(--royal-gold) 54%, var(--muted)) 100%
+  ) !important;
+  box-shadow: 0 0 12px color-mix(in oklch, var(--royal-gold) 26%, transparent);
+}
+
+.embeddr [data-slot="switch-thumb"] {
+  border-radius: 999px !important;
+  background: color-mix(in oklch, white 88%, var(--card)) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--royal-gold) 24%, transparent),
+    0 2px 8px color-mix(in oklch, black 18%, transparent);
+}
+
+.embeddr [data-slot="checkbox"] {
+  border-radius: 0.36rem !important;
+  border: 1px solid color-mix(in oklch, var(--royal-gold) 45%, var(--border)) !important;
+  background: color-mix(in oklch, var(--card) 90%, white) !important;
+}
+
+.embeddr [data-slot="checkbox"][data-state="checked"] {
+  background: color-mix(in oklch, var(--royal-gold) 62%, white) !important;
+  border-color: color-mix(
+    in oklch,
+    var(--royal-gold) 72%,
+    var(--border)
+  ) !important;
+}
+
+.embeddr [data-slot="select-trigger"],
+.embeddr [data-slot="input"],
+.embeddr [data-slot="textarea"] {
+  border-radius: 0.68rem !important;
+  border-color: color-mix(
+    in oklch,
+    var(--royal-gold) 36%,
+    var(--border)
+  ) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, white 70%, var(--card)) 0%,
+    color-mix(in oklch, var(--card) 92%, var(--muted)) 100%
+  ) !important;
+}
+
+.dark .embeddr [data-slot="select-trigger"],
+.dark .embeddr [data-slot="input"],
+.dark .embeddr [data-slot="textarea"],
+[data-theme="dark"] .embeddr [data-slot="select-trigger"],
+[data-theme="dark"] .embeddr [data-slot="input"],
+[data-theme="dark"] .embeddr [data-slot="textarea"] {
+  border-color: color-mix(
+    in oklch,
+    var(--royal-gold) 42%,
+    var(--border)
+  ) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--card) 96%, var(--background)) 0%,
+    color-mix(in oklch, var(--card) 92%, var(--background)) 100%
+  ) !important;
+  color: var(--foreground) !important;
+}
+
+.dark .embeddr [data-slot="input"]::placeholder,
+.dark .embeddr [data-slot="textarea"]::placeholder,
+[data-theme="dark"] .embeddr [data-slot="input"]::placeholder,
+[data-theme="dark"] .embeddr [data-slot="textarea"]::placeholder {
+  color: color-mix(in oklch, var(--muted-foreground) 86%, var(--foreground));
+}
+
+.embeddr [data-slot="select-trigger"]:focus-visible,
+.embeddr [data-slot="input"]:focus-visible,
+.embeddr [data-slot="textarea"]:focus-visible {
+  border-color: color-mix(
+    in oklch,
+    var(--royal-gold) 62%,
+    var(--border)
+  ) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--royal-gold) 36%, transparent),
+    0 0 14px color-mix(in oklch, var(--royal-gold) 20%, transparent) !important;
+}
+
+.embeddr .embeddr-command-bar {
+  border-color: color-mix(in oklch, var(--royal-gold) 36%, var(--border));
+  background: linear-gradient(
+    120deg,
+    color-mix(in oklch, white 72%, var(--card)) 0%,
+    color-mix(in oklch, var(--card) 88%, var(--muted)) 100%
+  );
+}

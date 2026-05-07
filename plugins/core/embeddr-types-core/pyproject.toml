@@ -1,0 +1,10 @@
+[project]
+name = "embeddr-types-core"
+version = "1.0.0"
+description = "Base artifact type definitions — image, video, audio, text, document"
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+tags = ["types", "core"]
+author = "Embeddr Labs"
+license = "Apache-2.0"

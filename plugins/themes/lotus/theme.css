@@ -1,0 +1,76 @@
+:root {
+  --embeddr-lotus-glow: 0 0 45px oklch(0.72 0.2 300 / 35%);
+  --embeddr-lotus-panel-edge: oklch(0.72 0.2 300 / 35%);
+  --embeddr-lotus-commandbar: linear-gradient(
+    120deg,
+    oklch(0.2 0.05 280 / 85%),
+    oklch(0.32 0.08 300 / 85%)
+  );
+}
+
+.embeddr .embeddr-draggable-panel,
+.embeddr .video-controls {
+  backdrop-filter: blur(18px) saturate(120%);
+  box-shadow: var(--embeddr-lotus-glow);
+}
+
+.embeddr .embeddr-panel-shell {
+  border-color: var(--embeddr-lotus-panel-edge);
+}
+
+.embeddr .embeddr-panel-header,
+.embeddr .embeddr-draggable-panel > div:first-child {
+  background: linear-gradient(
+    90deg,
+    oklch(0.26 0.06 285 / 70%),
+    oklch(0.34 0.1 300 / 70%)
+  ) !important;
+  border-color: oklch(0.4 0.08 300 / 60%) !important;
+}
+
+.embeddr .embeddr-panel-tab-active {
+  box-shadow: 0 0 18px oklch(0.72 0.2 300 / 35%);
+}
+
+.embeddr .embeddr-command-bar {
+  background: var(--embeddr-lotus-commandbar);
+  border-color: oklch(0.4 0.08 300 / 60%);
+}
+
+.embeddr .embeddr-command-bar-widget button,
+.embeddr .embeddr-command-bar-widget .embeddr-command-bar-profile-button {
+  border-radius: 999px;
+}
+
+.embeddr .embeddr-lotus-finder-card {
+  border-color: oklch(0.45 0.1 290 / 45%);
+  box-shadow: 0 10px 40px oklch(0.72 0.2 300 / 25%);
+}
+
+.embeddr .embeddr-lotus-finder-header {
+  background: linear-gradient(
+    120deg,
+    oklch(0.22 0.06 285 / 75%),
+    oklch(0.32 0.08 300 / 65%)
+  );
+  border-bottom: 1px solid oklch(0.45 0.1 290 / 40%);
+}
+
+.embeddr .embeddr-lotus-finder-textarea {
+  background: oklch(0.16 0.04 280 / 65%);
+  border-color: oklch(0.45 0.1 290 / 40%);
+  box-shadow: inset 0 0 0 1px oklch(0.72 0.2 300 / 10%);
+}
+
+.embeddr .embeddr-lotus-finder-save {
+  background: oklch(0.72 0.2 300 / 90%);
+  color: oklch(0.12 0.03 280);
+}
+
+.embeddr .embeddr-loading-overlay {
+  background: radial-gradient(
+    circle at 30% 30%,
+    oklch(0.72 0.2 300 / 45%),
+    oklch(0.12 0.03 280 / 90%)
+  );
+}

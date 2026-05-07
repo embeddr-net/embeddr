@@ -1,0 +1,14 @@
+[project]
+name = "embeddr-zen-effect-grid"
+version = "0.1.0"
+description = "Animated rainbow dot grid with mouse interaction"
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+type = "effect"
+display_name = "Rainbow Grid"
+author = "Embeddr Labs"
+tags = ["effect", "zen", "grid", "rainbow"]
+
+[tool.embeddr.frontend]
+entry = "ui/index.tsx"
