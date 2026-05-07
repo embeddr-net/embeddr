@@ -22,4 +22,4 @@ embeddr-petal = "embeddr_petal.__main__:main"
 where = ["src"]
 
 [tool.uv.sources]
-embeddr-client = { path = "../embeddr-client-python", editable = true }
+embeddr-client = { workspace = true }

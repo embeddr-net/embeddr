@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embeddr-client"
+version = "0.1.0"
+description = "Embeddr Python client — typed SDK for the embeddr-server API"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+async = ["httpx[http2]>=0.28.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

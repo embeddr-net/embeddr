@@ -6,14 +6,20 @@ requires-python = ">=3.12"
 dependencies = [
     "embeddr-cli",
     "embeddr-core",
+    "embeddr-petal",
+    "embeddr-client",
 ]
 
 [tool.uv.workspace]
 members = [
     "apps/cli",
     "packages/embeddr-core",
+    "packages/embeddr-petal",
+    "packages/client-python",
 ]
 
 [tool.uv.sources]
 embeddr-cli = { workspace = true }
 embeddr-core = { workspace = true }
+embeddr-petal = { workspace = true }
+embeddr-client = { workspace = true }
