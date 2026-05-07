@@ -1,0 +1,50 @@
+{
+  "name": "@embeddr/client-typescript",
+  "version": "0.2.0-alpha.3",
+  "description": "TypeScript API client for Embeddr",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./embeddr-api-types": {
+      "types": "./dist/embeddr-api-types.d.ts",
+      "import": "./dist/embeddr-api-types.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
+  },
+  "devDependencies": {
+    "@tanstack/eslint-config": "^0.3.4",
+    "@types/node": "^22.19.3",
+    "eslint": "^9.39.2",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3"
+  },
+  "keywords": [
+    "embeddr",
+    "api",
+    "client",
+    "typescript"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/embeddr-net/client-typescript.git"
+  }
+}

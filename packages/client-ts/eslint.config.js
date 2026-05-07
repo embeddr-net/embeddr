@@ -1,0 +1,17 @@
+// @ts-check
+import { tanstackConfig } from "@tanstack/eslint-config";
+
+export default [
+  ...tanstackConfig,
+  {
+    ignores: ["dist/**", "build/**", ".vite/**", "coverage/**", "*.config.{js,ts,mjs,cjs}"],
+  },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    rules: {
+      // Too aggressive for code that handles localStorage / untyped JSON
+      // (e.g. version-checking parsed values where TS narrows to a literal).
+      "@typescript-eslint/no-unnecessary-condition": "off",
+    },
+  },
+];
