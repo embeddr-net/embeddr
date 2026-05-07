@@ -77,7 +77,7 @@ uv sync
 uv run embeddr serve --reload --docs
 
 # Frontend dev server (in a second terminal)
-pnpm --filter embeddr-local-frontend dev
+pnpm --filter @embeddr/zen-ui dev
 ```
 
 ### Working on a single package
@@ -96,7 +96,7 @@ uv run --package embeddr-core pytest
 | Path | Name | Description |
 |------|------|-------------|
 | `apps/cli` | `embeddr-cli` | Embeddr CLI and API server — `embeddr serve` |
-| `apps/zen-ui` | `embeddr-local-frontend` | Desktop web UI built on Zen Shell |
+| `apps/zen-ui` | `@embeddr/zen-ui` | Desktop web UI built on Zen Shell |
 | `packages/embeddr-core` | `embeddr-core` | Core runtime — artifacts, plugins, capabilities |
 | `packages/client-ts` | `@embeddr/client-typescript` | Typed API client |
 | `packages/react-ui` | `@embeddr/react-ui` | React component library |

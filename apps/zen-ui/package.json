@@ -1,5 +1,5 @@
 {
-  "name": "embeddr-local-frontend",
+  "name": "@embeddr/zen-ui",
   "private": true,
   "version": "0.0.2",
   "type": "module",

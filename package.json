@@ -3,10 +3,13 @@
   "private": true,
   "version": "0.0.1",
   "scripts": {
-    "dev": "pnpm --filter embeddr-local-frontend dev",
+    "dev:zen": "pnpm --filter @embeddr/zen-ui dev",
+    "dev:sprout": "pnpm --filter @embeddr/sprout dev",
+    "dev:server": "uv run embeddr serve --reload",
     "build": "pnpm -r build",
     "lint": "pnpm -r lint",
-    "test": "pnpm -r test"
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
   },
   "pnpm": {
     "overrides": {
