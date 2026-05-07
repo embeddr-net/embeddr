@@ -12,7 +12,7 @@ A lightweight Embeddr client built on the Zen Shell framework.
 
 ---
 
-![Sprout Sidebar](.github/assets/sprout_sidebar.jpg)
+![Sprout Sidebar](.github/assets/sprout_sidebar.webp)
 
 ## What is Sprout?
 
@@ -41,9 +41,9 @@ VITE_BACKEND_URL="http://localhost:8003/api/v1" pnpm dev
 Sprout supports live theme switching with full customization.
 
 <p>
-<img src=".github/assets/sprout_pink.jpg" width="32%" alt="Pink theme">
-<img src=".github/assets/sprout_mecha.jpg" width="32%" alt="Mecha theme">
-<img src=".github/assets/sprout_forest.jpg" width="32%" alt="Forest theme">
+<img src=".github/assets/sprout_pink.webp" width="32%" alt="Pink theme">
+<img src=".github/assets/sprout_mecha.webp" width="32%" alt="Mecha theme">
+<img src=".github/assets/sprout_forest.webp" width="32%" alt="Forest theme">
 </p>
 
 ## What's Included

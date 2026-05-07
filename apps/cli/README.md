@@ -14,7 +14,7 @@ Your personal creative workspace — search, organize, and orchestrate artifacts
 
 ---
 
-![Embeddr Zen Shell](.github/assets/zen_panels.png)
+![Embeddr Zen Shell](.github/assets/zen_panels.webp)
 
 ## What is Embeddr?
 
@@ -209,34 +209,34 @@ Configure via `embeddr.toml` or `EMBEDDR_AUTH_MODE` env var.
 
 Panel-based workspace with image browser, media frame, ComfyUI runner, and generation settings.
 
-![zen panels](.github/assets/zen_panels.png)
+![zen panels](.github/assets/zen_panels.webp)
 
 ### Zen Mode — Floating Panels
 
 Minimal floating panel layout with cosmic theme.
 
-![zen mode](.github/assets/zen_mode.png)
+![zen mode](.github/assets/zen_mode.webp)
 
 ### Editor — Generation Workflow
 
 Ink/manga style generation with layer editor plugin and lineage tracking.
 
-![zen editor](.github/assets/zen_editor.png)
+![zen editor](.github/assets/zen_editor.webp)
 
 ### Theming
 
 Fully themeable — dark, light, and custom color schemes.
 
 <p>
-<img src=".github/assets/theme_purple.png" width="49%" alt="Purple theme">
-<img src=".github/assets/theme_dark.png" width="49%" alt="Dark mecha theme">
+<img src=".github/assets/theme_purple.webp" width="49%" alt="Purple theme">
+<img src=".github/assets/theme_dark.webp" width="49%" alt="Dark mecha theme">
 </p>
 
 ### Lineage
 
 Artifact relation graph showing generation provenance.
 
-![lineage](.github/assets/lineage_large.png)
+![lineage](.github/assets/lineage_large.webp)
 
 ## Development
 
