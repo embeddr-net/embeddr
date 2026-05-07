@@ -3,7 +3,10 @@ name = "embeddr-monorepo"
 version = "0.0.1"
 description = "Embeddr — local-first creative workspace (monorepo root)"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "embeddr-cli",
+    "embeddr-core",
+]
 
 [tool.uv.workspace]
 members = [
