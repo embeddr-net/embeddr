@@ -1,0 +1,25 @@
+[project]
+name = "embeddr-storage-s3"
+version = "1.0.0"
+description = "S3-compatible object storage backend plugin for Embeddr."
+dependencies = ["embeddr-petal", "boto3"]
+
+[tool.embeddr]
+display_name = "Embeddr Storage S3"
+logo = "logo.ico"
+tags = ["storage-s3"]
+author = "Embeddr Labs"
+license = "Apache-2.0"
+
+[tool.embeddr.frontend]
+entry = "ui/index.tsx"
+
+[tool.embeddr.frontend.define]
+__EMBEDDR_PLUGIN_VERSION__ = '"1.0.0"'
+
+[tool.embeddr.registry]
+author_url = "https://embeddr.net"
+homepage_url = "https://embeddr.net"
+repository_url = "https://github.com/embeddr-net/embeddr-plugins"
+banner = "banner.png"
+screenshots = ["shot-1.webp", "shot-2.webp"]
