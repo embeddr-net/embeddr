@@ -5,8 +5,10 @@
   "scripts": {
     "dev:zen": "pnpm --filter @embeddr/zen-ui dev",
     "dev:sprout": "pnpm --filter @embeddr/sprout dev",
-    "dev:server": "uv run embeddr serve --reload",
+    "dev:server": "uv run embeddr serve",
     "build": "pnpm -r build",
+    "petal:build": "uv run embeddr-petal build",
+    "petal:build:fast": "uv run embeddr-petal build --skip-frontend",
     "lint": "pnpm -r lint",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck"
@@ -24,9 +26,11 @@
     ]
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.2.4",
     "@vitejs/plugin-react": "^5.1.2",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
+    "tailwindcss": "^4.2.4",
     "vite": "^7.3.0"
   }
 }

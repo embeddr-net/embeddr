@@ -19,6 +19,15 @@ path = "plugins/dev"
 [[plugin_dirs]]
 path = "plugins/effects"
 
+[[plugin_dirs]]
+path = "plugins/docks"
+
+[[plugin_dirs]]
+path = "plugins/widgets"
+
+[[plugin_dirs]]
+path = "plugins/storage"
+
 # Personal / community plugin workspace — contents gitignored, scanned by Petal.
 [[plugin_dirs]]
 path = "plugins/personal"
