@@ -1,0 +1,15 @@
+[project]
+name = "embeddr-zen-effect-heart"
+version = "0.1.0"
+description = "Heart-shaped cursor trail effect."
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+type = "effect"
+display_name = "Heart Trail"
+logo = "logo.ico"
+author = "Embeddr Labs"
+tags = ["effect", "zen", "heart", "cursor"]
+
+[tool.embeddr.frontend]
+entry = "ui/index.tsx"

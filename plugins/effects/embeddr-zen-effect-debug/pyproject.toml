@@ -1,0 +1,15 @@
+[project]
+name = "embeddr-zen-effect-debug"
+version = "0.1.0"
+description = "Debug visual overlay for effects authoring."
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+type = "effect"
+display_name = "Effects Debug"
+logo = "logo.ico"
+author = "Embeddr Labs"
+tags = ["effect", "zen", "debug", "dev"]
+
+[tool.embeddr.frontend]
+entry = "ui/index.tsx"

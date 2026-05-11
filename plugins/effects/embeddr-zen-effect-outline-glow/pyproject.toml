@@ -1,0 +1,14 @@
+[project]
+name = "embeddr-zen-effect-outline-glow"
+version = "0.1.0"
+description = "Pulsing color glow on the viewport edges."
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+type = "effect"
+display_name = "Outline Glow"
+author = "Embeddr Labs"
+tags = ["effect", "zen", "glow", "ambient"]
+
+[tool.embeddr.frontend]
+entry = "ui/index.tsx"

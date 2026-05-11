@@ -1,0 +1,15 @@
+[project]
+name = "embeddr-zen-effect-mecha"
+version = "0.1.0"
+description = "Mecha-styled HUD overlay."
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+type = "effect"
+display_name = "Mecha HUD"
+logo = "logo.ico"
+author = "Embeddr Labs"
+tags = ["effect", "zen", "mecha", "hud"]
+
+[tool.embeddr.frontend]
+entry = "ui/index.tsx"

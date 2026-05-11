@@ -1,0 +1,15 @@
+[project]
+name = "embeddr-zen-effect-fusion"
+version = "0.1.0"
+description = "Layered fusion outline shader."
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+type = "effect"
+display_name = "Fusion"
+logo = "logo.ico"
+author = "Embeddr Labs"
+tags = ["effect", "zen", "fusion"]
+
+[tool.embeddr.frontend]
+entry = "ui/index.tsx"

@@ -120,7 +120,7 @@ const GridEffect: React.FC<{ api?: any }> = ({ api }) => {
       api.lotus
         .invoke("embeddr-core.config.get", {
           plugin_name: pluginName,
-          config_id: "grid",
+          config_id: "config",
           scope: "global",
           include_capability: false,
         })
@@ -133,7 +133,7 @@ const GridEffect: React.FC<{ api?: any }> = ({ api }) => {
       (payload: any) => {
         if (!payload) return;
         if (payload.pluginName !== pluginName) return;
-        if (payload.configId !== "grid") return;
+        if (payload.configId !== "config") return;
         applyConfig(payload.value);
       },
     );
