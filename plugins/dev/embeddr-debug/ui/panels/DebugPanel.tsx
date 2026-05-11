@@ -48,6 +48,7 @@ import {
   Database,
   Plug,
   Sparkles,
+  Hand,
 } from "lucide-react";
 
 interface DebugPanelProps {
@@ -936,6 +937,165 @@ const RenderablesTab: React.FC<{ api: EmbeddrAPI }> = ({ api }) => {
   );
 };
 
+// ── Drag-and-Drop inspector ──────────────────────────────────────
+// Drop anything (artifact, image URL, internal payload) here and see the
+// raw DataTransfer keys, the parsed JSON payload (if any), and what the
+// artifact resolver returns. Ported from old plugins/core/embeddr-core debug.
+
+const DnDTab: React.FC<{ api: EmbeddrAPI }> = ({ api }) => {
+  const [dropPayload, setDropPayload] = React.useState<any>(null);
+  const [rawTypes, setRawTypes] = React.useState<Record<string, string>>({});
+  const [resolved, setResolved] = React.useState<any>(null);
+  const [dropError, setDropError] = React.useState<string | null>(null);
+
+  const handleDrop = React.useCallback(
+    async (e: React.DragEvent) => {
+      e.preventDefault();
+      setDropError(null);
+      setResolved(null);
+
+      // Capture every DataTransfer type — raw key -> raw string value.
+      const types: Record<string, string> = {};
+      try {
+        for (const t of Array.from(e.dataTransfer.types as ReadonlyArray<string>)) {
+          try {
+            types[t] = e.dataTransfer.getData(t);
+          } catch {
+            types[t] = "(unreadable)";
+          }
+        }
+      } catch {
+        // no-op
+      }
+      setRawTypes(types);
+
+      // Parse each key as JSON when possible. Show the FULL map so callers
+      // can see exactly which keys carry which data — MediaFrame typically
+      // reads multiple keys to figure out what was dropped.
+      const parsedByKey: Record<string, any> = {};
+      for (const key of Object.keys(types)) {
+        const value = types[key];
+        if (!value) {
+          parsedByKey[key] = null;
+          continue;
+        }
+        try {
+          parsedByKey[key] = JSON.parse(value);
+        } catch {
+          parsedByKey[key] = value; // raw string
+        }
+      }
+      setDropPayload(parsedByKey);
+
+      // Mirror MediaFrame's path: pull a candidate URL/URI from the payload
+      // and pass it to embeddr-core.resource.resolve. That's the Lotus call
+      // that expands stash galleries into items, resolves stash:// URIs to
+      // http(s), etc. — the rich resolution MediaFrame relies on.
+      let candidateUrl: string | null = null;
+      let candidateId: string | null = null;
+      for (const v of Object.values(parsedByKey)) {
+        if (!v) continue;
+        if (typeof v === "string") {
+          if (!candidateUrl) candidateUrl = v;
+          continue;
+        }
+        if (typeof v === "object") {
+          candidateUrl =
+            candidateUrl ||
+            v.url ||
+            v.uri ||
+            v.content_url ||
+            v.previewUrl ||
+            null;
+          candidateId =
+            candidateId ||
+            v.id ||
+            v.artifactId ||
+            v.artifact_id ||
+            null;
+        }
+      }
+
+      const trace: Record<string, any> = { candidateUrl, candidateId };
+
+      // 1) Lotus resource.resolve — this is what MediaFrame actually uses.
+      if (candidateUrl && (api as any)?.lotus?.invoke) {
+        try {
+          const out = await (api as any).lotus.invoke(
+            "embeddr-core.resource.resolve",
+            { url: candidateUrl, hint_type: undefined },
+          );
+          trace["lotus:embeddr-core.resource.resolve"] = out;
+        } catch (err: any) {
+          trace["lotus:embeddr-core.resource.resolve.error"] =
+            err?.message || String(err);
+        }
+      }
+
+      // 2) Direct artifact lookup (only if id looks like a UUID — avoids
+      // the invalid_input error you saw earlier for non-UUID payloads).
+      const looksLikeUuid = (s: string) =>
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+          s,
+        );
+      if (candidateId && looksLikeUuid(String(candidateId))) {
+        try {
+          const art = await api.artifacts.get(String(candidateId));
+          trace["api.artifacts.get"] = art;
+        } catch (err: any) {
+          trace["api.artifacts.get.error"] = err?.message || String(err);
+        }
+      }
+
+      setResolved(trace);
+    },
+    [api],
+  );
+
+  return (
+    <div className="h-full overflow-auto p-3 space-y-3">
+      <div
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={handleDrop}
+        className="rounded-md border border-dashed border-border bg-muted/20 p-8 text-center text-xs text-muted-foreground"
+      >
+        Drop here — drag any artifact, image URL, or internal payload
+      </div>
+      {dropError && (
+        <div className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+          {dropError}
+        </div>
+      )}
+      <div>
+        <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+          DataTransfer types
+        </div>
+        <pre className="text-[11px] whitespace-pre-wrap break-all bg-muted/30 rounded-md p-2 max-h-48 overflow-auto">
+          {Object.keys(rawTypes).length
+            ? JSON.stringify(rawTypes, null, 2)
+            : "(nothing dropped yet)"}
+        </pre>
+      </div>
+      <div>
+        <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+          Parsed payload
+        </div>
+        <pre className="text-[11px] whitespace-pre-wrap break-all bg-muted/30 rounded-md p-2 max-h-48 overflow-auto">
+          {JSON.stringify(dropPayload ?? null, null, 2)}
+        </pre>
+      </div>
+      <div>
+        <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+          Resolved (artifact lookup or URI passthrough)
+        </div>
+        <pre className="text-[11px] whitespace-pre-wrap break-all bg-muted/30 rounded-md p-2 max-h-96 overflow-auto">
+          {JSON.stringify(resolved ?? null, null, 2)}
+        </pre>
+      </div>
+    </div>
+  );
+};
+
 export const DebugPanel: React.FC<DebugPanelProps> = ({ api }) => {
   return (
     <div className="flex h-full flex-col overflow-hidden bg-background text-foreground">
@@ -962,6 +1122,10 @@ export const DebugPanel: React.FC<DebugPanelProps> = ({ api }) => {
               <Sparkles className="h-3 w-3" />
               Renderables
             </TabsTrigger>
+            <TabsTrigger value="dnd" className="gap-1.5 text-xs">
+              <Hand className="h-3 w-3" />
+              DnD
+            </TabsTrigger>
           </TabsList>
         </div>
         <TabsContent value="executions" className="mt-0 min-h-0 flex-1">
@@ -978,6 +1142,9 @@ export const DebugPanel: React.FC<DebugPanelProps> = ({ api }) => {
         </TabsContent>
         <TabsContent value="renderables" className="mt-0 min-h-0 flex-1">
           <RenderablesTab api={api} />
+        </TabsContent>
+        <TabsContent value="dnd" className="mt-0 min-h-0 flex-1">
+          <DnDTab api={api} />
         </TabsContent>
       </Tabs>
     </div>
