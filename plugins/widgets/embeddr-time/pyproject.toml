@@ -1,0 +1,15 @@
+[project]
+name = "embeddr-time"
+version = "0.1.0"
+description = "Command-bar clock widget."
+dependencies = ["embeddr-petal"]
+
+[tool.embeddr]
+type = "widget"
+display_name = "Embeddr Time"
+logo = "logo.ico"
+author = "Embeddr Labs"
+tags = ["widget", "time", "clock"]
+
+[tool.embeddr.frontend]
+entry = "ui/index.tsx"
