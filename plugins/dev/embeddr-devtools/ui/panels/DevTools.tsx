@@ -54,6 +54,7 @@ const UploadTab: React.FC<{ api: EmbeddrAPI }> = ({ api }) => {
   const [file, setFile] = useState<File | null>(null);
   const [typeName, setTypeName] = useState("image");
   const [title, setTitle] = useState("");
+  const [storageBackend, setStorageBackend] = useState<string>("");
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -65,6 +66,18 @@ const UploadTab: React.FC<{ api: EmbeddrAPI }> = ({ api }) => {
     staleTime: 60_000,
   });
   const types = typesQ.data?.types || [];
+
+  // Available storage providers from the blob registry. Refetch on Upload tab
+  // open so newly-configured S3 instances appear without a full page reload.
+  const registryQ = useQuery({
+    queryKey: ["devtools-blob-registry"],
+    queryFn: () => fetchJson(api, "/system/blob-registry"),
+    staleTime: 10_000,
+  });
+  const providers: string[] = Array.isArray(registryQ.data?.providers)
+    ? registryQ.data.providers
+    : [];
+  const defaultProvider: string = registryQ.data?.default_provider || "";
 
   const handleUpload = async () => {
     if (!file) {
@@ -88,6 +101,9 @@ const UploadTab: React.FC<{ api: EmbeddrAPI }> = ({ api }) => {
       formData.append("file", file);
       formData.append("type_name", typeName);
       formData.append("metadata_json", JSON.stringify(meta));
+      // Empty = let the server pick the default provider; explicit = pin to
+      // the chosen backend (e.g. "s3:seaweed-lupanar").
+      if (storageBackend) formData.append("storage_backend", storageBackend);
 
       const raw = (api.utils?.backendUrl || "").replace(/\/+$/, "");
       const base = raw.replace(/\/api(\/v\d+)?$/, "");
@@ -148,6 +164,35 @@ const UploadTab: React.FC<{ api: EmbeddrAPI }> = ({ api }) => {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
+
+          {/* Storage backend picker — empty = server default. Listed
+              entries come straight from /system/blob-registry so newly
+              configured s3 instances show up automatically. */}
+          <div className="space-y-1">
+            <label className="text-[10px] uppercase tracking-wide text-muted-foreground">
+              Storage backend
+            </label>
+            <Select value={storageBackend || "__default__"} onValueChange={(v) => setStorageBackend(v === "__default__" ? "" : v)}>
+              <SelectTrigger className="h-8 text-xs">
+                <SelectValue placeholder="Default" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="__default__">
+                  Default {defaultProvider ? `(${defaultProvider})` : ""}
+                </SelectItem>
+                {providers.map((name) => (
+                  <SelectItem key={name} value={name}>
+                    {name}
+                  </SelectItem>
+                ))}
+                {providers.length === 0 && (
+                  <SelectItem value="__none__" disabled>
+                    No providers registered
+                  </SelectItem>
+                )}
+              </SelectContent>
+            </Select>
+          </div>
 
           <input
             type="file"
