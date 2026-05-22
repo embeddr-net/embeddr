@@ -1,20 +1,10 @@
-"""Embeddr Petal — plugin SDK, runtime, and build tooling.
+"""Embeddr Petal — plugin SDK and build tooling.
 
 Usage:
-    embeddr-petal serve                          # run petal runtime
     embeddr-petal build                          # build all plugins in workspace
-    embeddr-petal build --filter embeddr-http    # build specific plugin
-    embeddr-petal inspect plugins/embeddr-http   # inspect a single plugin
+    embeddr-petal build --filter embeddr-llm     # build specific plugin
+    embeddr-petal inspect plugins/embeddr-llm    # inspect a single plugin
     embeddr-petal new my-plugin                  # scaffold a new plugin
-
-Environment variables (for serve):
-    EMBEDDR_SERVER_URL    - URL of the Go server (e.g. http://127.0.0.1:8003)
-    EMBEDDR_PETAL_HOST    - Host to bind the petal HTTP server (default: 127.0.0.1)
-    EMBEDDR_PETAL_PORT    - Port for the petal HTTP server (default: 9100)
-    EMBEDDR_PLUGINS_DIR   - Path to plugins directory
-    EMBEDDR_PETAL_NAME    - Name for this petal (default: hostname)
-    EMBEDDR_PETAL_TAGS    - Comma-separated tags
-    EMBEDDR_PETAL_KEY     - API key for authenticating with the server
 """
 from __future__ import annotations
 
@@ -26,8 +16,7 @@ import sys
 from pathlib import Path
 
 def _setup_logging():
-    """Configure logging. Uses compact format for cleaner output."""
-    # Shorten logger names: embeddr.petal.runtime -> petal.runtime
+    """Configure logging with a compact format."""
     class ShortNameFormatter(logging.Formatter):
         def format(self, record):
             record.shortname = record.name.replace("embeddr.", "")
@@ -40,43 +29,16 @@ def _setup_logging():
     ))
     logging.root.addHandler(handler)
     logging.root.setLevel(logging.INFO)
-    # Quiet down noisy loggers
-    logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
 _setup_logging()
 logger = logging.getLogger("embeddr.petal")
 
 
-def cmd_serve(args: argparse.Namespace) -> None:
-    """Run the petal runtime server."""
-    import uvicorn
-
-    host = args.host or os.environ.get("EMBEDDR_PETAL_HOST", "127.0.0.1")
-    port = args.port or int(os.environ.get("EMBEDDR_PETAL_PORT", "9100"))
-
-    server_url = os.environ.get("EMBEDDR_SERVER_URL", "")
-    if not server_url:
-        logger.error("EMBEDDR_SERVER_URL is required")
-        sys.exit(1)
-
-    logger.info("Starting embeddr petal")
-    logger.info("  server: %s", server_url)
-    logger.info("  listen: %s:%d", host, port)
-
-    uvicorn.run(
-        "embeddr_petal.app:create_app",
-        factory=True,
-        host=host,
-        port=port,
-        log_level="info",
-    )
-
-
 def cmd_build(args: argparse.Namespace) -> None:
     """Build plugins in the workspace."""
-    from embeddr_petal.build import build_workspace, build_plugin
-    from embeddr_petal.workspace import _load_plugin_project
+    from embeddr_petal._build.build import build_workspace, build_plugin
+    from embeddr_petal._build.workspace import _load_plugin_project
 
     # Single plugin build
     if args.plugin:
@@ -115,7 +77,6 @@ def cmd_build(args: argparse.Namespace) -> None:
         skip_frontend=args.skip_frontend,
     )
 
-    # Print summary
     print(f"\n{'='*50}")
     print(f"  Plugins:          {summary['total']}")
     print(f"  Inspected:        {summary['inspected']}")
@@ -132,7 +93,7 @@ def cmd_build(args: argparse.Namespace) -> None:
 
 def cmd_inspect(args: argparse.Namespace) -> None:
     """Inspect a plugin and print its metadata."""
-    from embeddr_petal.introspect import introspect_plugin
+    from embeddr_petal._build.introspect import introspect_plugin
 
     plugin_dir = Path(args.plugin_dir).resolve()
     info = introspect_plugin(plugin_dir)
@@ -171,7 +132,6 @@ def cmd_new(args: argparse.Namespace) -> None:
 
     safe_name = name.replace("-", "_")
 
-    # pyproject.toml
     (target / "pyproject.toml").write_text(f"""[project]
 name = "{name}"
 version = "0.1.0"
@@ -184,7 +144,6 @@ author = ""
 license = "Apache-2.0"
 """)
 
-    # plugin.py
     (target / "plugin.py").write_text(f'''"""Plugin: {name}"""
 from embeddr_petal import Plugin, action
 
@@ -199,7 +158,6 @@ class {_to_class_name(name)}(Plugin):
         return {{"message": f"Hello, {{name}}!"}}
 ''')
 
-    # tests
     (target / "tests" / "__init__.py").write_text("")
     (target / "tests" / "test_plugin.py").write_text(f'''"""Tests for {name}."""
 
@@ -249,16 +207,10 @@ def _find_workspace(explicit: str | None) -> Path | None:
 def main():
     parser = argparse.ArgumentParser(
         prog="embeddr-petal",
-        description="Embeddr Petal — plugin SDK, runtime, and build tooling",
+        description="Embeddr Petal — plugin SDK and build tooling",
     )
     subparsers = parser.add_subparsers(dest="command")
 
-    # serve
-    serve_p = subparsers.add_parser("serve", help="Run the petal runtime")
-    serve_p.add_argument("--host", default=None)
-    serve_p.add_argument("--port", type=int, default=None)
-
-    # build
     build_p = subparsers.add_parser("build", help="Build plugins")
     build_p.add_argument("--workspace", "-w", default=None, help="Path to petal.workspace.toml")
     build_p.add_argument("--plugin", "-p", default=None, help="Build a single plugin directory")
@@ -266,27 +218,22 @@ def main():
     build_p.add_argument("--filter", "-f", action="append", help="Only build these plugin names")
     build_p.add_argument("--skip-frontend", action="store_true", help="Skip frontend builds")
 
-    # inspect
     inspect_p = subparsers.add_parser("inspect", help="Inspect a plugin")
     inspect_p.add_argument("plugin_dir", help="Plugin directory to inspect")
 
-    # new
     new_p = subparsers.add_parser("new", help="Scaffold a new plugin")
     new_p.add_argument("name", help="Plugin name (e.g. embeddr-stocks)")
     new_p.add_argument("--output", "-o", default=None, help="Parent directory for new plugin")
 
     args = parser.parse_args()
 
-    if args.command == "serve":
-        cmd_serve(args)
-    elif args.command == "build":
+    if args.command == "build":
         cmd_build(args)
     elif args.command == "inspect":
         cmd_inspect(args)
     elif args.command == "new":
         cmd_new(args)
     else:
-        # Default: serve (backward compat)
         parser.print_help()
 
 

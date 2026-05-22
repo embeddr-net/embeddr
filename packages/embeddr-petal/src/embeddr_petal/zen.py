@@ -55,6 +55,7 @@ class Page(BaseModel):
     component: str = ""
     icon: str = ""
     props: dict[str, Any] = Field(default_factory=dict)
+    options: dict[str, Any] = Field(default_factory=dict)  # e.g. {"panelable": false}
 
 
 class Widget(BaseModel):

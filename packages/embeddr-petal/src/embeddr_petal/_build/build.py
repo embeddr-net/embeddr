@@ -32,7 +32,7 @@ def build_workspace(
 
     Returns a summary dict with counts of built/failed/skipped plugins.
     """
-    from embeddr_petal.workspace import load_workspace
+    from embeddr_petal._build.workspace import load_workspace
 
     ws = load_workspace(workspace_file)
     ws.discover()
@@ -148,7 +148,7 @@ def build_plugin(
 
     Returns a result dict with build status and introspection data.
     """
-    from embeddr_petal.introspect import introspect_plugin
+    from embeddr_petal._build.introspect import introspect_plugin
 
     result: dict[str, Any] = {
         "frontend_built": False,
@@ -169,11 +169,10 @@ def build_plugin(
 
     result["introspection"] = info
 
-    # 2. Copy Python backend
     output_dir.mkdir(parents=True, exist_ok=True)
-    _copy_python_files(plugin_dir, output_dir)
 
-    # 3. Build frontend
+    # 2. Build frontend FIRST — Vite clears output_dir (emptyOutDir: true) and
+    #    writes the UMD bundle. Anything copied before this would be wiped.
     fe_config = (embeddr_config or {}).get("frontend", {})
     fe_entry = fe_config.get("entry")
     if not fe_entry:
@@ -195,6 +194,16 @@ def build_plugin(
             )
             if ok:
                 result["frontend_built"] = True
+                # CSS build is independent of vite: Tailwind v4 + Vite lib
+                # mode does not scan source files, so we run the CLI against
+                # the plugin's CSS entry as a separate step. Output goes
+                # next to index.umd.js so the host can load both.
+                _build_frontend_css(
+                    plugin_dir=plugin_dir,
+                    fe_path=fe_path,
+                    output_dir=output_dir,
+                    fe_config=fe_config,
+                )
             else:
                 result["frontend_failed"] = True
         else:
@@ -203,6 +212,9 @@ def build_plugin(
     else:
         result["frontend_skipped"] = True
 
+    # 3. Copy Python backend AFTER frontend so it survives Vite's emptyOutDir.
+    _copy_python_files(plugin_dir, output_dir)
+
     # 4. Copy assets
     assets_dir = plugin_dir / "assets"
     if assets_dir.exists():
@@ -210,7 +222,10 @@ def build_plugin(
         result["assets_copied"] = True
 
     # 5. Write plugin manifest (the build artifact)
-    manifest = _build_plugin_manifest(plugin_dir, info, pyproject or {}, embeddr_config or {})
+    manifest = _build_plugin_manifest(
+        plugin_dir, info, pyproject or {}, embeddr_config or {},
+        output_dir=output_dir,
+    )
     _write_json(output_dir / "plugin.json", manifest)
 
     logger.info("  -> %s built to %s", info.name, output_dir)
@@ -251,7 +266,11 @@ def _build_frontend(
 
     env = os.environ.copy()
     env["VITE_PLUGIN_ENTRY"] = str(entry)
-    env["VITE_PLUGIN_OUT"] = str(output_dir)
+    # Bundle goes into <output_dir>/dist/ — matches the manifest URL
+    # /plugins/<name>/dist/index.umd.js and zen.py's documented convention.
+    # Vite's emptyOutDir clears only this dist/ subdir, leaving plugin.py
+    # and other python files in output_dir untouched.
+    env["VITE_PLUGIN_OUT"] = str(output_dir / "dist")
     env["VITE_PLUGIN_NAME"] = global_name
     env["VITE_PLUGIN_FORMAT"] = fmt
     env["VITE_PLUGIN_ROOT"] = str(plugin_dir)
@@ -303,6 +322,69 @@ def _build_frontend(
     return True
 
 
+def _build_frontend_css(
+    plugin_dir: Path,
+    fe_path: Path,
+    output_dir: Path,
+    fe_config: dict[str, Any],
+) -> bool:
+    """Run Tailwind CLI on the plugin's CSS entry, writing dist/style.css.
+
+    Convention: alongside the JS entry, look for ``styles.css`` in the
+    same directory (e.g., ``ui/styles.css`` next to ``ui/index.tsx``).
+    Plugins can override this via ``[tool.embeddr.frontend].css``.
+
+    The Tailwind v4 CLI scans files referenced by ``@source`` directives
+    in the CSS entry — it does not depend on Vite's module graph (which
+    is why this works where ``@tailwindcss/vite`` does not in lib mode).
+
+    No-op (returns False) if no CSS entry exists. That's a normal case
+    for plugins that don't ship UI styles.
+    """
+    css_rel = fe_config.get("css")
+    if css_rel:
+        css_input = plugin_dir / css_rel
+    else:
+        # Convention: <entry-dir>/styles.css next to the JS entry.
+        css_input = fe_path.parent / "styles.css"
+
+    if not css_input.exists():
+        return False
+
+    css_output = output_dir / "dist" / "style.css"
+    css_output.parent.mkdir(parents=True, exist_ok=True)
+
+    # Resolve a node_modules root that has @tailwindcss/cli available. The
+    # CLI is declared in the workspace root devDependencies; pnpm hoists
+    # it there, so we run from build_root.
+    build_root = plugin_dir if (plugin_dir / "node_modules").exists() else (
+        _find_node_root(plugin_dir) or plugin_dir
+    )
+
+    logger.info("  building plugin CSS: %s -> %s", css_input.name, css_output)
+    proc = subprocess.run(
+        [
+            "pnpm", "exec", "tailwindcss",
+            "-i", str(css_input),
+            "-o", str(css_output),
+            "--minify",
+        ],
+        cwd=str(build_root),
+        capture_output=True,
+        text=True,
+    )
+
+    if proc.returncode != 0:
+        logger.error("  plugin CSS build failed (%d)", proc.returncode)
+        if proc.stderr:
+            logger.error("  %s", proc.stderr[:500])
+        # Don't tear down the whole build for a CSS failure — the JS bundle
+        # is still useful, just unstyled. Caller logs and continues.
+        return False
+
+    return True
+
+
 def _find_node_root(start: Path) -> Optional[Path]:
     """Walk up from start to find a directory with node_modules."""
     current = start
@@ -348,6 +430,7 @@ def _build_plugin_manifest(
     info: Any,
     pyproject: dict[str, Any],
     embeddr_config: dict[str, Any],
+    output_dir: Optional[Path] = None,
 ) -> dict[str, Any]:
     """Build the plugin.json manifest (build artifact for registry)."""
     def _asset_ref(value: Any) -> Optional[str]:
@@ -399,6 +482,12 @@ def _build_plugin_manifest(
     # Frontend bundle URL
     if info.has_frontend:
         manifest["url"] = f"/plugins/{info.name}/dist/index.umd.js"
+        # Plugin-shipped CSS: vite emits dist/style.css when the entry
+        # imports a CSS file processed by @tailwindcss/vite. Host loads it
+        # via ensureStylesheet at plugin load time, isolating plugin
+        # styles from host source.
+        if output_dir and (output_dir / "dist" / "style.css").exists():
+            manifest["css_url"] = f"/plugins/{info.name}/dist/style.css"
 
     return manifest
 

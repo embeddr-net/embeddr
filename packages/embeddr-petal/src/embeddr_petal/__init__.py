@@ -1,8 +1,9 @@
-"""Embeddr Petal — plugin SDK and runtime for embeddr-server.
+"""Embeddr Petal — plugin SDK and build tooling for Embeddr.
 
-Install: pip install embeddr-petal
+Install:
+    pip install embeddr-petal
 
-Build a plugin:
+Write a plugin:
     from embeddr_petal import Plugin, action
 
     class MyPlugin(Plugin):
@@ -13,8 +14,8 @@ Build a plugin:
         def greet(self, ctx, name: str = "world") -> dict:
             return {"message": f"Hello, {name}!"}
 
-Run as petal:
-    EMBEDDR_SERVER_URL=http://localhost:8003 python -m embeddr_petal
+Build a plugin:
+    embeddr-petal build --filter my-plugin
 """
 
 __version__ = "0.1.0"
@@ -41,6 +42,8 @@ __all__ = [
     "Capability",
     "TypeDef",
     "FeatureDef",
+    "TriggerRule",
+    "ChainRule",
     "action",
     "query",
     "resolver",

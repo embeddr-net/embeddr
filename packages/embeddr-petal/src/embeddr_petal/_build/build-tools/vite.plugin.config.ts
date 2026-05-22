@@ -2,6 +2,12 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
 
+// Plugin CSS is handled by Tailwind CLI as a separate step in petal/build.py
+// (see _build_plugin_css). @tailwindcss/vite was tried here but does not
+// scan source files in lib mode — the JS module graph isn't exposed to it
+// the way it is in SPA builds. The CLI works correctly because it does its
+// own filesystem scanning driven by the plugin's @source directives.
+
 const entry = process.env.VITE_PLUGIN_ENTRY;
 const outDir = process.env.VITE_PLUGIN_OUT;
 const globalName = process.env.VITE_PLUGIN_NAME || "EmbeddrPlugin";

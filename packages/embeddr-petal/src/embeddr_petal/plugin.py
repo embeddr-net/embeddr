@@ -24,7 +24,7 @@ import shutil
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Optional, Protocol
 
 from pydantic import BaseModel
 
@@ -60,6 +60,11 @@ class TypeDef(BaseModel):
     metadata_schema: dict[str, Any] = {}               # JSON schema for type-specific metadata
     preview_component: str = ""                        # frontend component for preview
     detail_component: str = ""                         # frontend component for detail view
+    # When True, the explorer's default artifact preview (the /preview image
+    # fetch) is skipped — `preview_component` is the sole visual. Use for
+    # types with no file content (workflows, entity-style artifacts) so the
+    # broken-image fallback doesn't appear behind the overlay.
+    preview_replaces_default: bool = False
     icon: str = ""                                     # icon name or URL
     embedding_strategy: str = ""                       # how to embed (e.g. "clip", "text", "none")
     tags: list[str] = []
@@ -407,42 +412,15 @@ def panel(
 # ── Plugin base class ────────────────────────────────────────────
 
 
-class PetalEventBus:
-    """Bridges sync ctx.emit() calls to the async petal WebSocket client.
+class EventBus(Protocol):
+    """Event bus protocol — implemented by the host that loads the plugin.
 
-    Thread-safe: uses run_coroutine_threadsafe to schedule sends on the
-    petal client's event loop from any thread (e.g. plugin monitor threads).
+    The SDK doesn't ship a concrete bus. The host (today: the embeddr CLI's
+    plugin loader; future: a remote petal runtime) provides an object with
+    this shape so `ctx.emit(...)` from plugin code reaches the server's
+    event stream.
     """
-
-    def __init__(self):
-        self._petal_client = None
-        self._loop = None  # The petal client's event loop
-
-    def set_petal_client(self, petal_client) -> None:
-        self._petal_client = petal_client
-
-    def set_loop(self, loop) -> None:
-        """Set the asyncio event loop that owns the petal client WebSocket."""
-        self._loop = loop
-
-    def emit(self, event_type: str, payload: Optional[dict] = None, source: str = "plugin") -> None:
-        """Emit an event to the server (thread-safe, fire and forget)."""
-        if not self._petal_client:
-            return
-        import asyncio
-        coro = self._petal_client.emit_event(event_type, payload, source)
-
-        # Try to schedule on the petal client's loop (works from any thread)
-        if self._loop and self._loop.is_running():
-            asyncio.run_coroutine_threadsafe(coro, self._loop)
-            return
-
-        # Fallback: try current running loop
-        try:
-            loop = asyncio.get_running_loop()
-            loop.create_task(coro)
-        except RuntimeError:
-            pass  # No loop available — drop the event
+    def emit(self, event_type: str, payload: Optional[dict] = None, source: str = "plugin") -> None: ...
 
 
 class PluginContext:
@@ -450,14 +428,14 @@ class PluginContext:
 
     Provides typed access to server resources through the Python SDK.
     """
-    def __init__(self, client, bus=None, config: Optional[dict] = None):
+    def __init__(self, client, bus: Optional[EventBus] = None, config: Optional[dict] = None):
         from embeddr_client import EmbeddrClient
         self.client: EmbeddrClient = client
-        self.bus = bus
+        self.bus: Optional[EventBus] = bus
         self.config: dict[str, Any] = config or {}
 
     def emit(self, event_type: str, payload: Optional[dict] = None, source: str = "plugin"):
-        """Emit an event to the server's event bus."""
+        """Emit an event through the host's event bus, if one is wired up."""
         if self.bus:
             self.bus.emit(event_type, payload, source)
 
@@ -499,6 +477,12 @@ class Plugin:
     config_ui: dict[str, Any] = {}       # UI hints: {"order": [...], "widgets": {"api_key": "password"}}
     config_renderer: str = ""            # Custom React component name for config UI
     config_scope: str = "global"         # "global" | "operator" | "user"
+    # Short id appended after the plugin name to form the full config capability
+    # id, e.g. config_id="fusion" → "embeddr-zen-effect-fusion.fusion". Defaults
+    # to "config" so plugins that don't care get a sensible namespaced label.
+    # Set to a meaningful short name when a plugin's config benefits from one,
+    # or when you need multiple distinct configs per plugin (future work).
+    config_id: str = "config"
 
     # Service adapter — override in plugins that provide system-level services
     service_type: str = ""                   # "storage", "embeddings", "search"
@@ -573,10 +557,17 @@ class Plugin:
 
     @property
     def has_frontend(self) -> bool:
-        """Whether this plugin has any frontend components."""
+        """Whether this plugin has any frontend components.
+
+        Includes `config_renderer` — a plugin that ships only a custom config
+        UI still has a bundle to load. Without this, manifest.url and css_url
+        are never set even though dist/index.umd.js exists, and zen-shell
+        never fetches the bundle.
+        """
         return bool(
             self.panels or self.pages or self.widgets or self.docks
             or self.components or self.renderables
+            or self.config_renderer
         )
 
     def manifest(self, base_url: str = "") -> dict[str, Any]:
@@ -637,9 +628,13 @@ class Plugin:
         if self.config_model is None:
             return None
         model_cls = self.config_model
+        # Use the plugin's chosen short id (defaults to "config") — lets
+        # plugins keep descriptive labels (e.g. "fusion") instead of every
+        # capability id ending in the redundant ".config" suffix.
+        suffix = getattr(self, "config_id", "config") or "config"
         return {
             "plugin_name": self.name,
-            "config_id": f"{self.name}.config",
+            "config_id": f"{self.name}.{suffix}",
             "title": model_cls.__doc__ or f"{self.name} Configuration",
             "description": self.description,
             "schema": model_cls.model_json_schema(),
